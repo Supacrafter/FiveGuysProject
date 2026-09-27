@@ -1,9 +1,9 @@
 {
     "version": 1,
-    "name": "PlayerInputActionAsset",
+    "name": "PlayerInputActions",
     "maps": [
         {
-            "name": "Main",
+            "name": "Player",
             "id": "5b12da5e-d1a5-4024-883d-4e911a102d48",
             "actions": [
                 {
@@ -13,7 +13,8 @@
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": true
+                    "initialStateCheck": true,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -76,6 +77,17 @@
                     "name": "",
                     "id": "2b5534ae-f75c-4630-9333-f3047daddeb5",
                     "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Move",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5f945518-b82a-40c4-a057-47aae396e9f0",
+                    "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

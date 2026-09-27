@@ -1,19 +1,29 @@
+/* File Created: 9/27/2026
+ * Written by: Cooper Fleishman
+ * Purpose: Listens to the InputManager and moves the player accordingly
+ */
+
+using FiveGuysProject.PlayerInput;
 using UnityEngine;
 
-namespace FiveGuysProject
+namespace FiveGuysProject.Player
 {
     public class PlayerMovement : MonoBehaviour
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        private void OnEnable()
         {
-        
+            InputManager.Instance.OnMoveChanged += MovePlayer;
         }
 
-        // Update is called once per frame
-        void Update()
+        private void OnDisable()
         {
-        
+            InputManager.Instance.OnMoveChanged -= MovePlayer;
+        }
+
+        private void MovePlayer(Vector2 moveInput)
+        {
+            // move the player here
+            Debug.Log($"Moving Player! (Input: {moveInput}");
         }
     }
 }
