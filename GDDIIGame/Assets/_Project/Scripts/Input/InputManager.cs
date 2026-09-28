@@ -15,8 +15,13 @@ namespace FiveGuysProject.PlayerInput
     {
         private static InputManager _instance;
 
+        [Header("Move Input Values")]
+        // Inspector read-only fields for debugging purposes
         [SerializeField, InspectorReadOnly]
-        private Vector2 currentMoveInput;
+        private Vector2 _rawMoveInput;
+
+        [SerializeField, InspectorReadOnly]
+        private Vector2 _processedMoveInput;
 
         public static InputManager Instance
         {
@@ -76,8 +81,9 @@ namespace FiveGuysProject.PlayerInput
             }
 
             OnMoveChanged?.Invoke(processedInput);
-            currentMoveInput = processedInput;
-            Debug.Log("Input Manager: Move Changed!");
+            _rawMoveInput = rawInput;
+            _processedMoveInput = processedInput;
+            //Debug.Log("Input Manager: Move Changed!");
             Debug.Log($"Raw Input: {rawInput}; Processed Input: {processedInput}");
         }
     }
