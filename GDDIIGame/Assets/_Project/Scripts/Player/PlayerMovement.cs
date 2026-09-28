@@ -6,8 +6,9 @@
 using FiveGuysProject.PlayerInput.Manager;
 using UnityEngine;
 
-namespace FiveGuysProject.Player
+namespace FiveGuysProject.Player.Movement
 {
+    // should rename file to better match naming conventions
     public class PlayerMovement : MonoBehaviour
     {
         private void OnEnable()
