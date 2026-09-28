@@ -8,7 +8,7 @@ using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace FiveGuysProject.PlayerInput
+namespace FiveGuysProject.PlayerInput.Manager
 {
     [DefaultExecutionOrder(-1)]
     public class InputManager : MonoBehaviour

@@ -3,7 +3,7 @@
  * Purpose: Listens to the InputManager and moves the player accordingly
  */
 
-using FiveGuysProject.PlayerInput;
+using FiveGuysProject.PlayerInput.Manager;
 using UnityEngine;
 
 namespace FiveGuysProject.Player
