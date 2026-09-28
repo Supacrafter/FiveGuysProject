@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,7 +15,8 @@ namespace FiveGuysProject.PlayerInput
     {
         private static InputManager _instance;
 
-        private Vector2 previousInput;
+        [SerializeField, InspectorReadOnly]
+        private Vector2 currentMoveInput;
 
         public static InputManager Instance
         {
@@ -74,6 +76,7 @@ namespace FiveGuysProject.PlayerInput
             }
 
             OnMoveChanged?.Invoke(processedInput);
+            currentMoveInput = processedInput;
             Debug.Log("Input Manager: Move Changed!");
             Debug.Log($"Raw Input: {rawInput}; Processed Input: {processedInput}");
         }
