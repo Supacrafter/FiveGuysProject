@@ -4,6 +4,7 @@
  */
 
 using FiveGuysProject.PlayerInput.Manager;
+using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 
 namespace FiveGuysProject.Player.Movement
@@ -11,6 +12,7 @@ namespace FiveGuysProject.Player.Movement
     // should rename file to better match naming conventions
     public class PlayerMovement : MonoBehaviour
     {
+
         private void OnEnable()
         {
             InputManager.Instance.OnMoveChanged += MovePlayer;
@@ -24,6 +26,8 @@ namespace FiveGuysProject.Player.Movement
         private void MovePlayer(Vector2 moveInput)
         {
             // move the player here
+
+
             Debug.Log($"Moving Player! (Input: {moveInput}");
         }
     }
