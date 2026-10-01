@@ -13,7 +13,7 @@ namespace FiveGuysProject.Player.Movement
     // should rename file to better match naming conventions
     public class PlayerMovement : MonoBehaviour
     {
-
+        // variables used in sliding
         private float speed = 5f;
 
         [SerializeField, InspectorReadOnly]
@@ -37,6 +37,7 @@ namespace FiveGuysProject.Player.Movement
 
         private void Update()
         {
+            // If the player is moving, go off the direction that was given
             if (isMoving)
             {
                 Vector2 position = transform.position;
@@ -50,7 +51,7 @@ namespace FiveGuysProject.Player.Movement
 
         private void MovePlayer(Vector2 moveInput)
         {
-            // move the player here
+            // If the player isn't moving and can move then it will move in the given direction
             if (canMove && !isMoving)
             {
                 direction = moveInput;
@@ -63,6 +64,7 @@ namespace FiveGuysProject.Player.Movement
 
         private void OnCollisionEnter(Collision collision)
         {
+            // If the object it collided with is a wall then it stops
             if (collision.gameObject.CompareTag("Wall"))
             {
                 Debug.Log($"Collided with {collision.gameObject.name}");
