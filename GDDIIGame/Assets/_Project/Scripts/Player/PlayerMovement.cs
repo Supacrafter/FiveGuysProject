@@ -83,7 +83,7 @@ namespace FiveGuysProject.Player.Movement
 
                 position -= direction * 0.1f;
 
-
+                
                 transform.position = position;
                 previousDirection = direction;
                 direction = Vector2.zero;
