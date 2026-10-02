@@ -24,6 +24,8 @@ namespace FiveGuysProject.Player.Movement
 
         [SerializeField, InspectorReadOnly]
         private Vector2 direction;
+        [SerializeField, InspectorReadOnly]
+        private Vector2 previousDirection;
 
         private void OnEnable()
         {
@@ -37,6 +39,12 @@ namespace FiveGuysProject.Player.Movement
 
         private void Update()
         {
+            if (direction == Vector2.zero)
+            {
+                isMoving = false;
+                canMove = true;
+            }
+
             // If the player is moving, go off the direction that was given
             if (isMoving)
             {
@@ -52,7 +60,7 @@ namespace FiveGuysProject.Player.Movement
         private void MovePlayer(Vector2 moveInput)
         {
             // If the player isn't moving and can move then it will move in the given direction
-            if (canMove && !isMoving)
+            if (canMove && !isMoving && previousDirection != moveInput)
             {
                 direction = moveInput;
                 canMove = false;
@@ -70,6 +78,16 @@ namespace FiveGuysProject.Player.Movement
                 Debug.Log($"Collided with {collision.gameObject.name}");
                 isMoving = false;
                 canMove = true;
+
+                Vector2 position = transform.position;
+
+                position -= direction * 0.1f;
+
+
+                transform.position = position;
+                previousDirection = direction;
+                direction = Vector2.zero;
+
             }
         }
     }
