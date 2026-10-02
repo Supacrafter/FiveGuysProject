@@ -87,7 +87,11 @@ namespace FiveGuysProject.Player.Movement
                 transform.position = position;
                 previousDirection = direction;
                 direction = Vector2.zero;
+            }
 
+            if (collision.gameObject.CompareTag("Collectible"))
+            {
+                Destroy(collision.gameObject);
             }
         }
     }
