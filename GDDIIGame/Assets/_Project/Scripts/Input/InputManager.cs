@@ -19,7 +19,7 @@ namespace FiveGuysProject.PlayerInput.Manager
         PauseMenu,
     }
 
-    [DefaultExecutionOrder(-1)]
+    [DefaultExecutionOrder(-200)]
     public class InputManager : MonoBehaviour
     {
         private static InputManager _instance;
@@ -27,10 +27,10 @@ namespace FiveGuysProject.PlayerInput.Manager
         [Header("Move Input Values")]
         // Inspector read-only fields for debugging purposes
         [SerializeField, InspectorReadOnly]
-        private Vector2 _rawMoveInput;
+        private Vector2 _rawMoveInput; // purely for debugging
 
         [SerializeField, InspectorReadOnly]
-        private Vector2 _processedMoveInput;
+        private Vector2 _processedMoveInput; // this one actually serves a purpose now
 
         // Fields to track historical values across frames for recency determination
         private float _lastXInput = 0f;
@@ -162,7 +162,7 @@ namespace FiveGuysProject.PlayerInput.Manager
                 _preferXAxis = true;
             }
 
-            // Calculate the strict cardinal output based on our recency preference
+            // Calculate the strict cardinal output based on the recency preference
             Vector2 processedInput = Vector2.zero;
             if (_preferXAxis && rawInput.x != 0)
             {

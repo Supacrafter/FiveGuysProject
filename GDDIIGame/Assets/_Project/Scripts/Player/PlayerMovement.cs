@@ -1,12 +1,11 @@
 /* File Created: 9/27/2026
- * Written by: Cooper Fleishman
+ * Written by: Cooper Fleishman, Paul <insert last name>
  * Purpose: Listens to the InputManager and moves the player accordingly
  */
 
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 
 namespace FiveGuysProject.Player.Movement
 {
@@ -24,6 +23,7 @@ namespace FiveGuysProject.Player.Movement
 
         [SerializeField, InspectorReadOnly]
         private Vector2 direction;
+
         [SerializeField, InspectorReadOnly]
         private Vector2 previousDirection;
 
@@ -83,7 +83,6 @@ namespace FiveGuysProject.Player.Movement
 
                 position -= direction * 0.1f;
 
-                
                 transform.position = position;
                 previousDirection = direction;
                 direction = Vector2.zero;
