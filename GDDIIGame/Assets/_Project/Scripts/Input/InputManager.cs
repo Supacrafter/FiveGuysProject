@@ -10,7 +10,16 @@ using UnityEngine.InputSystem;
 
 namespace FiveGuysProject.PlayerInput.Manager
 {
-    [DefaultExecutionOrder(-1)]
+    /// <summary>
+    /// Represents each action map
+    /// </summary>
+    public enum ActionMapState
+    {
+        Player,
+        PauseMenu,
+    }
+
+    [DefaultExecutionOrder(-200)]
     public class InputManager : MonoBehaviour
     {
         private static InputManager _instance;
@@ -18,10 +27,15 @@ namespace FiveGuysProject.PlayerInput.Manager
         [Header("Move Input Values")]
         // Inspector read-only fields for debugging purposes
         [SerializeField, InspectorReadOnly]
-        private Vector2 _rawMoveInput;
+        private Vector2 _rawMoveInput; // purely for debugging
 
         [SerializeField, InspectorReadOnly]
-        private Vector2 _processedMoveInput;
+        private Vector2 _processedMoveInput; // this one actually serves a purpose now
+
+        // Fields to track historical values across frames for recency determination
+        private float _lastXInput = 0f;
+        private float _lastYInput = 0f;
+        private bool _preferXAxis = true;
 
         public static InputManager Instance
         {
@@ -30,7 +44,18 @@ namespace FiveGuysProject.PlayerInput.Manager
 
         private PlayerInputActions _inputActions;
 
+        // state change events
+
+        // player action map
+        public event Action<ActionMapState> OnActionMapChanged;
         public event Action<Vector2> OnMoveChanged;
+        public event Action OnResetPressed;
+        public event Action OnPausePressed;
+
+        // pause menu action map
+        public event Action OnUnpausePressed;
+
+        public ActionMapState CurrentActionMap { get; private set; }
 
         private void Awake()
         {
@@ -41,6 +66,7 @@ namespace FiveGuysProject.PlayerInput.Manager
                 _inputActions = new PlayerInputActions();
 
                 // any other awake code
+                DontDestroyOnLoad(gameObject);
             }
             else
             {
@@ -51,40 +77,133 @@ namespace FiveGuysProject.PlayerInput.Manager
 
         private void OnEnable()
         {
-            // move action subscription + enable
+            // player action map subscriptions
             _inputActions.Player.Move.performed += ProcessMoveChange;
             _inputActions.Player.Move.canceled += ProcessMoveChange;
-            _inputActions.Player.Move.Enable();
+            _inputActions.Player.Reset.performed += ProcessResetInput;
+            _inputActions.Player.Pause.performed += ProcessPauseInput;
+
+            // pause menu action map subscription
+            _inputActions.PauseMenu.Unpause.performed += ProcessUnpauseInput;
+
+            SwitchToActionMap(ActionMapState.Player);
         }
 
         private void OnDisable()
         {
-            // move action unsubscription + disable
+            // player action map unsubscription
             _inputActions.Player.Move.performed -= ProcessMoveChange;
             _inputActions.Player.Move.canceled -= ProcessMoveChange;
-            _inputActions.Player.Move.Disable();
+            _inputActions.Player.Reset.performed -= ProcessResetInput;
+            _inputActions.Player.Pause.performed -= ProcessPauseInput;
+
+            // pause menu action map unsubscription
+            _inputActions.PauseMenu.Unpause.performed -= ProcessUnpauseInput;
+
+            // disable all input
+            _inputActions.Disable();
+        }
+
+        /// <summary>
+        /// Public method for other scripts to call when they want to change control modes.
+        /// </summary>
+        public void SwitchToActionMap(ActionMapState map)
+        {
+            // First, disable ALL maps to reset the input state completely
+            _inputActions.Disable();
+
+            // Enable only the map requested
+            switch (map)
+            {
+                case ActionMapState.Player:
+                    _inputActions.Player.Enable();
+                    CurrentActionMap = ActionMapState.Player;
+                    break;
+                case ActionMapState.PauseMenu:
+                    _inputActions.PauseMenu.Enable();
+                    CurrentActionMap = ActionMapState.PauseMenu;
+                    break;
+                default:
+                    Debug.LogWarning(
+                        $"InputManager: Action Map '{map}' not recognized. Defaulting to Player."
+                    );
+                    _inputActions.Player.Enable();
+                    break;
+            }
+
+            OnActionMapChanged?.Invoke(CurrentActionMap);
+            Debug.Log($"InputManager: Switched active control map to: {map}");
         }
 
         private void ProcessMoveChange(InputAction.CallbackContext context)
         {
             Vector2 rawInput = context.ReadValue<Vector2>();
-            Vector2 processedInput;
 
-            // doesnt properly track recency of input. will adjust once i have time.
-            if (Mathf.Abs(rawInput.x) >= Mathf.Abs(rawInput.y))
+            // Check if an axis value actually changed compared to the last recorded input
+            bool xChanged = !Mathf.Approximately(rawInput.x, _lastXInput);
+            bool yChanged = !Mathf.Approximately(rawInput.y, _lastYInput);
+
+            // If an axis changed and its value isn't zero, it represents a new key press (more recent)
+            if (xChanged && rawInput.x != 0)
             {
-                processedInput = new Vector2(rawInput.x, 0).normalized;
+                _preferXAxis = true;
             }
-            else
+            else if (yChanged && rawInput.y != 0)
             {
-                processedInput = new Vector2(0, rawInput.y).normalized;
+                _preferXAxis = false;
+            }
+            // Fallback: If a key was released (value is zero), fallback to whichever axis still has an active hold
+            else if (rawInput.x == 0 && rawInput.y != 0)
+            {
+                _preferXAxis = false;
+            }
+            else if (rawInput.y == 0 && rawInput.x != 0)
+            {
+                _preferXAxis = true;
             }
 
-            OnMoveChanged?.Invoke(processedInput);
+            // Calculate the strict cardinal output based on the recency preference
+            Vector2 processedInput = Vector2.zero;
+            if (_preferXAxis && rawInput.x != 0)
+            {
+                processedInput = new Vector2(Mathf.Sign(rawInput.x), 0);
+            }
+            else if (rawInput.y != 0)
+            {
+                processedInput = new Vector2(0, Mathf.Sign(rawInput.y));
+            }
+
+            // Cache current values for the next frame's comparison
+            _lastXInput = rawInput.x;
+            _lastYInput = rawInput.y;
+
+            // Invoke events and update debug variables
+            if (processedInput != _processedMoveInput)
+            {
+                OnMoveChanged?.Invoke(processedInput);
+            }
+
             _rawMoveInput = rawInput;
             _processedMoveInput = processedInput;
-            //Debug.Log("Input Manager: Move Changed!");
-            Debug.Log($"Raw Input: {rawInput}; Processed Input: {processedInput}");
+
+            //Debug.Log($"Raw Input: {rawInput}; Processed Input: {processedInput}");
+        }
+
+        private void ProcessResetInput(InputAction.CallbackContext ctx)
+        {
+            Debug.Log("Reset input pressed");
+            OnResetPressed?.Invoke();
+        }
+
+        private void ProcessPauseInput(InputAction.CallbackContext ctx)
+        {
+            Debug.Log("Pause input pressed!");
+            OnPausePressed?.Invoke();
+        }
+
+        private void ProcessUnpauseInput(InputAction.CallbackContext ctx)
+        {
+            OnUnpausePressed?.Invoke();
         }
     }
 }
