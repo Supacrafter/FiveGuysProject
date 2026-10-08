@@ -29,6 +29,7 @@ namespace FiveGuysProject.GameState.Manager
         // these may not be necesasary, but good to have incase
         public event Action OnGamePause;
         public event Action OnGameUnpause;
+        public event Action OnLevelReset;
 
         private void Awake()
         {
@@ -65,6 +66,9 @@ namespace FiveGuysProject.GameState.Manager
         private void ResetLevel()
         {
             // replace with reset functionality
+
+            // uncomment invoke once implementation is ready
+            // OnLevelReset?.Invoke();
             Debug.LogError("Reset not implemented");
         }
 
