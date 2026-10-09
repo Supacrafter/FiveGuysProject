@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.Player.Movement;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
@@ -69,6 +70,7 @@ namespace FiveGuysProject.GameState.Manager
 
             // uncomment invoke once implementation is ready
             // OnLevelReset?.Invoke();
+
             Debug.LogError("Reset not implemented");
         }
 
