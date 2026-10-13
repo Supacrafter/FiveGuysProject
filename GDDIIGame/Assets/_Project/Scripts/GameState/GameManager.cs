@@ -68,10 +68,7 @@ namespace FiveGuysProject.GameState.Manager
         {
             // replace with reset functionality
 
-            // uncomment invoke once implementation is ready
-            // OnLevelReset?.Invoke();
-
-            Debug.LogError("Reset not implemented");
+            OnLevelReset?.Invoke();
         }
 
         /// <summary>
