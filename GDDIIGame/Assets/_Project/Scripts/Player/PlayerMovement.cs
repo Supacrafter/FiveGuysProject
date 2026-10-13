@@ -3,6 +3,7 @@
  * Purpose: Listens to the InputManager and moves the player accordingly
  */
 
+using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
@@ -12,9 +13,11 @@ namespace FiveGuysProject.Player.Movement
     // should rename file to better match naming conventions
     public class PlayerMovement : MonoBehaviour
     {
+        [SerializeField]
         private Vector3 startPosition = Vector3.zero;
 
         // variables used in sliding
+        [SerializeField]
         private float speed = 5f;
 
         [SerializeField, InspectorReadOnly]
@@ -32,11 +35,13 @@ namespace FiveGuysProject.Player.Movement
         private void OnEnable()
         {
             InputManager.Instance.OnMoveChanged += MovePlayer;
+            GameManager.Instance.OnLevelReset += Reset;
         }
 
         private void OnDisable()
         {
             InputManager.Instance.OnMoveChanged -= MovePlayer;
+            GameManager.Instance.OnLevelReset -= Reset;
         }
 
         private void Update()
@@ -101,12 +106,17 @@ namespace FiveGuysProject.Player.Movement
         /// </summary>
         private void Reset()
         {
-            // Vector3.zero for no, will want this to be a start position for the level
             transform.position = startPosition;
             direction = Vector2.zero;
             previousDirection = Vector2.zero;
             isMoving = false;
             canMove = true;
+        }
+
+        private void OnDrawGizmos()
+        {
+            Gizmos.color = Color.purple;
+            Gizmos.DrawSphere(startPosition, .75f);
         }
     }
 }
