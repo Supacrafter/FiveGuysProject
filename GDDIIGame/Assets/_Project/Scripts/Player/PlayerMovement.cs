@@ -12,6 +12,8 @@ namespace FiveGuysProject.Player.Movement
     // should rename file to better match naming conventions
     public class PlayerMovement : MonoBehaviour
     {
+        private Vector3 startPosition = Vector3.zero;
+
         // variables used in sliding
         private float speed = 5f;
 
@@ -92,6 +94,19 @@ namespace FiveGuysProject.Player.Movement
             {
                 Destroy(collision.gameObject);
             }
+        }
+
+        /// <summary>
+        /// Reset Player's movement
+        /// </summary>
+        private void Reset()
+        {
+            // Vector3.zero for no, will want this to be a start position for the level
+            transform.position = startPosition;
+            direction = Vector2.zero;
+            previousDirection = Vector2.zero;
+            isMoving = false;
+            canMove = true;
         }
     }
 }

@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -89,6 +90,12 @@ namespace FiveGuysProject.PlayerInput.Manager
             SwitchToActionMap(ActionMapState.Player);
         }
 
+        private void Start()
+        {
+            GameManager.Instance.OnGamePause += HandleGamePaused;
+            GameManager.Instance.OnGameUnpause += HandleGameUnpaused;
+        }
+
         private void OnDisable()
         {
             // player action map unsubscription
@@ -104,10 +111,19 @@ namespace FiveGuysProject.PlayerInput.Manager
             _inputActions.Disable();
         }
 
+        private void OnDestroy()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnGamePause -= HandleGamePaused;
+                GameManager.Instance.OnGameUnpause -= HandleGameUnpaused;
+            }
+        }
+
         /// <summary>
         /// Public method for other scripts to call when they want to change control modes.
         /// </summary>
-        public void SwitchToActionMap(ActionMapState map)
+        private void SwitchToActionMap(ActionMapState map)
         {
             // First, disable ALL maps to reset the input state completely
             _inputActions.Disable();
@@ -204,6 +220,16 @@ namespace FiveGuysProject.PlayerInput.Manager
         private void ProcessUnpauseInput(InputAction.CallbackContext ctx)
         {
             OnUnpausePressed?.Invoke();
+        }
+
+        private void HandleGamePaused()
+        {
+            SwitchToActionMap(ActionMapState.PauseMenu);
+        }
+
+        private void HandleGameUnpaused()
+        {
+            SwitchToActionMap(ActionMapState.Player);
         }
     }
 }

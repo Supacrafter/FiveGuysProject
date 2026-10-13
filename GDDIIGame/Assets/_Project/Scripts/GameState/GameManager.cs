@@ -26,7 +26,6 @@ namespace FiveGuysProject.GameState.Manager
             get => _gamePaused;
         }
 
-        // these may not be necesasary, but good to have incase
         public event Action OnGamePause;
         public event Action OnGameUnpause;
         public event Action OnLevelReset;
@@ -44,20 +43,22 @@ namespace FiveGuysProject.GameState.Manager
             }
         }
 
-        private void OnEnable()
+        private void Start()
         {
-            InputManager.Instance.OnActionMapChanged += HandleActionMapSwitch;
+            // input manager guranteed to be up by now
             InputManager.Instance.OnResetPressed += ResetLevel;
             InputManager.Instance.OnPausePressed += PauseGame;
             InputManager.Instance.OnUnpausePressed += UnpauseGame;
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
-            InputManager.Instance.OnActionMapChanged -= HandleActionMapSwitch;
-            InputManager.Instance.OnResetPressed -= ResetLevel;
-            InputManager.Instance.OnPausePressed -= PauseGame;
-            InputManager.Instance.OnUnpausePressed -= UnpauseGame;
+            if (InputManager.Instance != null)
+            {
+                InputManager.Instance.OnResetPressed -= ResetLevel;
+                InputManager.Instance.OnPausePressed -= PauseGame;
+                InputManager.Instance.OnUnpausePressed -= UnpauseGame;
+            }
         }
 
         /// <summary>
@@ -69,26 +70,8 @@ namespace FiveGuysProject.GameState.Manager
 
             // uncomment invoke once implementation is ready
             // OnLevelReset?.Invoke();
-            Debug.LogError("Reset not implemented");
-        }
 
-        private void HandleActionMapSwitch(ActionMapState mapState)
-        {
-            switch (mapState)
-            {
-                case ActionMapState.Player:
-                    if (_gamePaused)
-                    {
-                        UnpauseGame();
-                    }
-                    break;
-                case ActionMapState.PauseMenu:
-                    if (!_gamePaused)
-                    {
-                        PauseGame();
-                    }
-                    break;
-            }
+            Debug.LogError("Reset not implemented");
         }
 
         /// <summary>
@@ -99,9 +82,7 @@ namespace FiveGuysProject.GameState.Manager
             // temporary pause. replace with actual pause functionality
             Time.timeScale = 0;
 
-            // DO NOT SWITCH ACTION MAPS BEFORE CHANGING _GAMEPAUSED
             _gamePaused = true;
-            InputManager.Instance.SwitchToActionMap(ActionMapState.PauseMenu);
             OnGamePause?.Invoke();
             Debug.Log("Game Paused!");
         }
@@ -114,9 +95,7 @@ namespace FiveGuysProject.GameState.Manager
             // temporary unpause. replace with actual unpause functionality
             Time.timeScale = 1;
 
-            // DO NOT SWITCH ACTION MAPS BEFORE CHANGING _GAMEPAUSED
             _gamePaused = false;
-            InputManager.Instance.SwitchToActionMap(ActionMapState.Player);
             OnGameUnpause?.Invoke();
             Debug.Log("Game Unpaused!");
         }

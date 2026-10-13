@@ -356,7 +356,7 @@ GameObject:
   - component: {fileID: 235965083}
   - component: {fileID: 235965082}
   m_Layer: 0
-  m_Name: Cube
+  m_Name: Coin (1)
   m_TagString: Collectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -749,7 +749,7 @@ GameObject:
   - component: {fileID: 430785655}
   - component: {fileID: 430785654}
   m_Layer: 0
-  m_Name: Cube (1)
+  m_Name: Coin (2)
   m_TagString: Collectible
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
