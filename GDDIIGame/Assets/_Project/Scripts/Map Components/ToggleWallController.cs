@@ -18,6 +18,9 @@ namespace FiveGuysProject.MapComponents.ToggleWall
         [SerializeField]
         private Collider _wallCollider;
 
+        [SerializeField]
+        private bool _enableDebugMessages;
+
         private int _switchesOn; // represents total number of switches on that this wall listens to
 
         private void Start()
@@ -30,7 +33,7 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
             for (int i = 0; i < _switches.Count; i++)
             {
-                _switchesOn += _switches[i].ToggleState ? 1 : 0; // starting number of ON switches
+                _switchesOn += _switches[i].SwitchPowered ? 1 : 0; // starting number of ON switches
                 _switches[i].OnSwitchHit += HandleSwitchToggle;
             }
 
@@ -47,6 +50,13 @@ namespace FiveGuysProject.MapComponents.ToggleWall
         {
             // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
             _wallCollider.enabled = _switchesOn == _switches.Count;
+
+            if (_enableDebugMessages)
+            {
+                Debug.Log(
+                    $"State Check for toggle-wall \"{gameObject.name}\":\n Collider enabled: {_wallCollider.enabled}\n Switches On: {_switchesOn}\n Switch total: {_switches.Count}"
+                );
+            }
         }
     }
 }

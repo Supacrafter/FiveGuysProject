@@ -11,19 +11,20 @@ namespace FiveGuysProject.MapComponents.Switch
     public class SwitchController : MonoBehaviour
     {
         [SerializeField]
-        private bool _toggleState;
-        public bool ToggleState
+        private bool _switchPowered;
+        public bool SwitchPowered
         {
-            get => _toggleState;
+            get => _switchPowered;
         }
+
         public event Action<bool> OnSwitchHit;
 
         private void OnCollisionEnter(Collision collision)
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                _toggleState = !_toggleState;
-                OnSwitchHit?.Invoke(_toggleState);
+                _switchPowered = !_switchPowered;
+                OnSwitchHit?.Invoke(_switchPowered);
             }
         }
     }
