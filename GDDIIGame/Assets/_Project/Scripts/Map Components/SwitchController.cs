@@ -1,3 +1,8 @@
+/* File Created: 10/13/2026
+ * Written by: Cooper Fleishman
+ * Purpose: Controller for any in-game switches the player can interact with
+ */
+
 using System;
 using UnityEngine;
 

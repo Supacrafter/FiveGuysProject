@@ -1,3 +1,8 @@
+/* File Created: 10/13/2026
+ * Written by: Cooper Fleishman
+ * Purpose: Controller for any of the toggle-walls in game
+ */
+
 using System.Collections.Generic;
 using FiveGuysProject.MapComponents.Switch;
 using UnityEngine;
@@ -8,22 +13,29 @@ namespace FiveGuysProject.MapComponents.ToggleWall
     public class ToggleWallController : MonoBehaviour
     {
         [SerializeField]
-        private List<SwitchController> _switches = new List<SwitchController>();
+        private List<SwitchController> _switches;
 
-        private int _switchesOn;
+        [SerializeField]
+        private Collider _wallCollider;
+
+        private int _switchesOn; // represents total number of switches on that this wall listens to
 
         private void Start()
         {
+            // grab a wall collider if none is assigned in inspector
+            if (_wallCollider == null)
+            {
+                _wallCollider = GetComponent<Collider>();
+            }
+
             for (int i = 0; i < _switches.Count; i++)
             {
-                _switchesOn += _switches[i].ToggleState ? 1 : 0;
+                _switchesOn += _switches[i].ToggleState ? 1 : 0; // starting number of ON switches
                 _switches[i].OnSwitchHit += HandleSwitchToggle;
             }
 
-            CheckToggleState();
+            CheckToggleState(); // check if it should be turned on/off initially on start
         }
-
-        void Update() { }
 
         private void HandleSwitchToggle(bool toggleState)
         {
@@ -33,7 +45,8 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
         private void CheckToggleState()
         {
-            GetComponent<Collider>().enabled = _switchesOn == _switches.Count;
+            // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
+            _wallCollider.enabled = _switchesOn == _switches.Count;
         }
     }
 }

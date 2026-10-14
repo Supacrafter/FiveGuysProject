@@ -6,7 +6,6 @@
 using System;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
-using NUnit.Framework;
 using UnityEngine;
 
 namespace FiveGuysProject.GameState.Manager
