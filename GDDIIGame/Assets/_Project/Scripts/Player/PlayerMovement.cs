@@ -6,7 +6,9 @@
 using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
+using NUnit.Framework;
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace FiveGuysProject.Player.Movement
 {
@@ -18,7 +20,7 @@ namespace FiveGuysProject.Player.Movement
 
         // variables used in sliding
         [SerializeField]
-        private float speed = 5f;
+        private float speed = 7f;
 
         [SerializeField, InspectorReadOnly]
         private bool canMove = true;
@@ -31,6 +33,9 @@ namespace FiveGuysProject.Player.Movement
 
         [SerializeField, InspectorReadOnly]
         private Vector2 previousDirection;
+
+
+        private List<GameObject> collected = new List<GameObject>();
 
         private void OnEnable()
         {
@@ -97,7 +102,8 @@ namespace FiveGuysProject.Player.Movement
 
             if (collision.gameObject.CompareTag("Collectible"))
             {
-                Destroy(collision.gameObject);
+                collected.Add(collision.gameObject);
+                collision.gameObject.SetActive(false);
             }
         }
 
@@ -111,6 +117,12 @@ namespace FiveGuysProject.Player.Movement
             previousDirection = Vector2.zero;
             isMoving = false;
             canMove = true;
+
+            for (int i = 0; i < collected.Count; i++)
+            {
+                collected[i].SetActive(true);
+            }
+            collected.Clear();
         }
 
         private void OnDrawGizmos()
