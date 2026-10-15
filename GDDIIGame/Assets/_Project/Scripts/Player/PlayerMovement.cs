@@ -15,7 +15,9 @@ namespace FiveGuysProject.Player.Movement
     public class PlayerMovement : MonoBehaviour
     {
         [SerializeField]
-        private Vector3 startPosition = Vector3.zero;
+        private GameObject startPosition;
+        [SerializeField]
+        private GameObject endPosition;
 
         // variables used in sliding
         [SerializeField]
@@ -35,6 +37,11 @@ namespace FiveGuysProject.Player.Movement
 
 
         private List<GameObject> collected = new List<GameObject>();
+
+        private void Start()
+        {
+            Reset();
+        }
 
         private void OnEnable()
         {
@@ -111,7 +118,7 @@ namespace FiveGuysProject.Player.Movement
         /// </summary>
         private void Reset()
         {
-            transform.position = startPosition;
+            transform.position = startPosition.transform.position;
             direction = Vector2.zero;
             previousDirection = Vector2.zero;
             isMoving = false;
@@ -127,7 +134,7 @@ namespace FiveGuysProject.Player.Movement
         private void OnDrawGizmos()
         {
             Gizmos.color = Color.purple;
-            Gizmos.DrawSphere(startPosition, .75f);
+            Gizmos.DrawSphere(startPosition.transform.position, .75f);
         }
     }
 }
