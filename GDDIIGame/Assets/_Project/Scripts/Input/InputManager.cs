@@ -151,9 +151,9 @@ namespace FiveGuysProject.PlayerInput.Manager
             Debug.Log($"InputManager: Switched active control map to: {map}");
         }
 
-        private void ProcessMoveChange(InputAction.CallbackContext context)
+        private void ProcessMoveChange(InputAction.CallbackContext ctx)
         {
-            Vector2 rawInput = context.ReadValue<Vector2>();
+            Vector2 rawInput = ctx.ReadValue<Vector2>();
 
             // Check if an axis value actually changed compared to the last recorded input
             bool xChanged = !Mathf.Approximately(rawInput.x, _lastXInput);
