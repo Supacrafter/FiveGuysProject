@@ -3,11 +3,11 @@
  * Purpose: Listens to the InputManager and moves the player accordingly
  */
 
+using System.Collections.Generic;
 using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
-using System.Collections.Generic;
 
 namespace FiveGuysProject.Player.Movement
 {
@@ -16,6 +16,7 @@ namespace FiveGuysProject.Player.Movement
     {
         [SerializeField]
         private GameObject startPosition;
+
         [SerializeField]
         private GameObject endPosition;
 
@@ -34,7 +35,6 @@ namespace FiveGuysProject.Player.Movement
 
         [SerializeField, InspectorReadOnly]
         private Vector2 previousDirection;
-
 
         private List<GameObject> collected = new List<GameObject>();
 
@@ -133,8 +133,11 @@ namespace FiveGuysProject.Player.Movement
 
         private void OnDrawGizmos()
         {
-            Gizmos.color = Color.purple;
-            Gizmos.DrawSphere(startPosition.transform.position, .75f);
+            if (startPosition.transform.position != null)
+            {
+                Gizmos.color = Color.purple;
+                Gizmos.DrawSphere(startPosition.transform.position, .75f);
+            }
         }
     }
 }
