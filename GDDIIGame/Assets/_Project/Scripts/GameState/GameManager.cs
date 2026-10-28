@@ -5,12 +5,13 @@
 
 using System;
 using FiveGuysProject.PlayerInput.Manager;
+using FiveGuysProject.Scene.Loader;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 
 namespace FiveGuysProject.GameState.Manager
 {
-    [DefaultExecutionOrder(-100)]
+    [DefaultExecutionOrder(-100), RequireComponent(typeof(SceneLoader))]
     public class GameManager : MonoBehaviour
     {
         private static GameManager _instance;
@@ -26,9 +27,13 @@ namespace FiveGuysProject.GameState.Manager
             get => _gamePaused;
         }
 
+        private SceneLoader _sceneLoader;
+
         public event Action OnGamePause;
         public event Action OnGameUnpause;
-        public event Action OnLevelReset;
+        public event Action OnLevelReset; // when player resets the level
+        public event Action OnLevelEnter; // when a scene has just finished being loaded
+        public event Action OnLevelExit; // when a new scene is about to begin being loaded
 
         private void Awake()
         {
@@ -49,6 +54,13 @@ namespace FiveGuysProject.GameState.Manager
             InputManager.Instance.OnResetPressed += ResetLevel;
             InputManager.Instance.OnPausePressed += PauseGame;
             InputManager.Instance.OnUnpausePressed += UnpauseGame;
+
+            if (_sceneLoader == null)
+            {
+                _sceneLoader = GetComponent<SceneLoader>();
+            }
+
+            _sceneLoader.OnSceneLoadComplete += OnSceneLoadComplete;
         }
 
         private void OnDestroy()
@@ -95,6 +107,11 @@ namespace FiveGuysProject.GameState.Manager
             _gamePaused = false;
             OnGameUnpause?.Invoke();
             Debug.Log("Game Unpaused!");
+        }
+
+        private void OnSceneLoadComplete()
+        {
+            OnLevelEnter?.Invoke();
         }
     }
 }
