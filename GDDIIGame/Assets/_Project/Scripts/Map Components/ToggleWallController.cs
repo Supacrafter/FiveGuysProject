@@ -46,6 +46,17 @@ namespace FiveGuysProject.MapComponents.ToggleWall
             CheckToggleState();
         }
 
+        private void Update()
+        {
+            for(int i = 0; i < _switches.Count; i++)
+            {
+                if (_switches[i].SwitchPowered)
+                {
+                    this.gameObject.SetActive(false);
+                }
+            }
+        }
+
         private void CheckToggleState()
         {
             // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
