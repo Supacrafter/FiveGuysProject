@@ -96,8 +96,8 @@ namespace FiveGuysProject.PlayerInput.Manager
         {
             GameManager.Instance.OnGamePause += HandleGamePaused;
             GameManager.Instance.OnGameUnpause += HandleGameUnpaused;
-            GameManager.Instance.OnLevelEnter += HandleLevelEnter;
-            GameManager.Instance.OnLevelExit += HandleLevelExit;
+            GameManager.Instance.OnSceneEnter += HandleSceneEnter;
+            GameManager.Instance.OnSceneExit += HandleSceneExit;
         }
 
         private void OnDisable()
@@ -121,8 +121,8 @@ namespace FiveGuysProject.PlayerInput.Manager
             {
                 GameManager.Instance.OnGamePause -= HandleGamePaused;
                 GameManager.Instance.OnGameUnpause -= HandleGameUnpaused;
-                GameManager.Instance.OnLevelEnter -= HandleLevelEnter;
-                GameManager.Instance.OnLevelExit -= HandleLevelExit;
+                GameManager.Instance.OnSceneEnter -= HandleSceneEnter;
+                GameManager.Instance.OnSceneExit -= HandleSceneExit;
             }
         }
 
@@ -141,7 +141,7 @@ namespace FiveGuysProject.PlayerInput.Manager
                     _inputActions.Player.Enable();
                     CurrentActionMapState = ActionMapState.Player;
                     break;
-                case ActionMapState.PauseMenu: // TODO: Fully transition from PauseMenu to UI map
+                case ActionMapState.PauseMenu: // TODO: Fully transition from PauseMenu to UI map once actual pause menu UI is implemented
                     _inputActions.PauseMenu.Enable();
                     CurrentActionMapState = ActionMapState.PauseMenu;
                     break;
@@ -246,12 +246,12 @@ namespace FiveGuysProject.PlayerInput.Manager
             SwitchToActionMap(ActionMapState.Player);
         }
 
-        private void HandleLevelEnter()
+        private void HandleSceneEnter()
         {
             SwitchToActionMap(ActionMapState.Player);
         }
 
-        private void HandleLevelExit()
+        private void HandleSceneExit()
         {
             SwitchToActionMap(ActionMapState.Loading);
         }

@@ -32,8 +32,8 @@ namespace FiveGuysProject.GameState.Manager
         public event Action OnGamePause;
         public event Action OnGameUnpause;
         public event Action OnLevelReset; // when player resets the level
-        public event Action OnLevelEnter; // when a scene has just finished being loaded
-        public event Action OnLevelExit; // when a new scene is about to begin being loaded
+        public event Action OnSceneEnter; // when a scene has just finished being loaded
+        public event Action OnSceneExit; // when a new scene is about to begin being loaded
 
         private void Awake()
         {
@@ -60,7 +60,7 @@ namespace FiveGuysProject.GameState.Manager
                 _sceneLoader = GetComponent<SceneLoader>();
             }
 
-            _sceneLoader.OnSceneLoadComplete += OnSceneLoadComplete;
+            _sceneLoader.OnSceneLoadComplete += HandleSceneLoadCompleted;
         }
 
         private void OnDestroy()
@@ -109,9 +109,9 @@ namespace FiveGuysProject.GameState.Manager
             Debug.Log("Game Unpaused!");
         }
 
-        private void OnSceneLoadComplete()
+        private void HandleSceneLoadCompleted()
         {
-            OnLevelEnter?.Invoke();
+            OnSceneEnter?.Invoke();
         }
     }
 }
