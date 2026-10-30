@@ -48,11 +48,11 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
         private void Update()
         {
-            for(int i = 0; i < _switches.Count; i++)
+            for (int i = 0; i < _switches.Count; i++)
             {
                 if (_switches[i].SwitchPowered)
                 {
-                    this.gameObject.SetActive(false);
+                    gameObject.SetActive(false);
                 }
             }
         }
@@ -60,7 +60,7 @@ namespace FiveGuysProject.MapComponents.ToggleWall
         private void CheckToggleState()
         {
             // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
-            _wallCollider.enabled = _switchesOn == _switches.Count;
+            _wallCollider.enabled = _switchesOn != _switches.Count;
 
             if (_enableDebugMessages)
             {
