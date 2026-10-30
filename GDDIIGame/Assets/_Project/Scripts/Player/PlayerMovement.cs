@@ -133,7 +133,7 @@ namespace FiveGuysProject.Player.Movement
 
         private void OnDrawGizmos()
         {
-            if (startPosition.transform.position != null)
+            if (startPosition != null)
             {
                 Gizmos.color = Color.purple;
                 Gizmos.DrawSphere(startPosition.transform.position, .75f);
