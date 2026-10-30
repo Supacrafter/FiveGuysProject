@@ -6,15 +6,15 @@ using UnityEngine.UI;
 
 namespace FiveGuysProject.UI.Views
 {
+    [Serializable]
+    public struct LevelButtonContext
+    {
+        public int buildIndex;
+        public Button button;
+    }
+
     public class MainMenuUI : MonoBehaviour
     {
-        [Serializable]
-        public struct LevelButtonContext
-        {
-            public int buildIndex;
-            public Button button;
-        }
-
         [Header("Level Buttons")]
         [SerializeField]
         private List<LevelButtonContext> levelButtons;

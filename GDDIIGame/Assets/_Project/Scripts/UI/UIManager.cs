@@ -21,6 +21,7 @@ namespace FiveGuysProject.UI.Manager
         PauseMenu,
         Settings,
         LoadingScreen,
+        LevelCompleteMenu,
     }
 
     [DefaultExecutionOrder(-50)]

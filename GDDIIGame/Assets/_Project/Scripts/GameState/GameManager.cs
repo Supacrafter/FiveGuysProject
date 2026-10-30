@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.MapComponents.EndOfLevel;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Scene.Loader;
 using FiveGuysProject.UI.Manager;
@@ -27,6 +28,8 @@ namespace FiveGuysProject.GameState.Manager
         {
             get => _gamePaused;
         }
+
+        private bool _levelEndReached;
 
         private SceneLoader _sceneLoader;
 
