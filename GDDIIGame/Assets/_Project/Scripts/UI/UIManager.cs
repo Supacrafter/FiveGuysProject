@@ -3,9 +3,11 @@
  * Purpose: Manage UI elements/canvases as needed
  */
 
+using System;
 using System.Collections.Generic;
 using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.UI.SceneBroker;
+using FiveGuysProject.UI.Views;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -18,8 +20,10 @@ namespace FiveGuysProject.UI.Manager
         GameplayHUD,
         PauseMenu,
         Settings,
+        LoadingScreen,
     }
 
+    [DefaultExecutionOrder(-50)]
     public class UIManager : MonoBehaviour
     {
         private static UIManager _instance;
@@ -35,6 +39,7 @@ namespace FiveGuysProject.UI.Manager
 
         // Menus are opened and closed FILO
         private Stack<Canvas> openMenuStack = new Stack<Canvas>();
+        public event Action<int> OnLevelRequested;
 
         private void Awake()
         {
@@ -54,19 +59,13 @@ namespace FiveGuysProject.UI.Manager
             {
                 GameManager.Instance.OnSceneEnter += HandleSceneLoaded;
             }
-
-            var currentScene = SceneManager.GetActiveScene(); // normally i wouldnt use var, but no matter what i did it kept throwing a CS0118 error. not sure why
-            if (currentScene.buildIndex == 0)
-            {
-                // open main menu UI
-            }
         }
 
         private void OnDestroy()
         {
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.OnSceneEnter += HandleSceneLoaded;
+                GameManager.Instance.OnSceneEnter -= HandleSceneLoaded;
             }
         }
 
@@ -77,6 +76,8 @@ namespace FiveGuysProject.UI.Manager
 
         public void RegisterSceneUI(List<SceneUIBroker.CanvasMapping> newCanvases)
         {
+            Debug.Log("Registering canvases");
+
             canvasCache.Clear();
             openMenuStack.Clear();
 
@@ -88,7 +89,29 @@ namespace FiveGuysProject.UI.Manager
                 {
                     canvasCache.Add(mapping.screenType, mapping.canvas);
                     mapping.canvas.gameObject.SetActive(false); // turned off by default. can add custom functionality later
+
+                    if (!registeredCanvases.Contains(mapping))
+                    {
+                        registeredCanvases.Add(mapping);
+                    }
+
+                    if (mapping.screenType == UIScreenType.MainMenu)
+                    {
+                        MainMenuUI mainMenuUI =
+                            mapping.canvas.gameObject.GetComponent<MainMenuUI>();
+                    }
                 }
+            }
+
+            var currentScene = SceneManager.GetActiveScene(); // normally i wouldnt use var, but no matter what i did it kept throwing a CS0118 error. not sure why
+            if (currentScene.buildIndex == 0)
+            {
+                Debug.Log("Build Index 0 detected: Opening main menu canvas");
+                OpenScreen(UIScreenType.MainMenu);
+            }
+            else if (currentScene.buildIndex == 1)
+            {
+                OpenScreen(UIScreenType.LoadingScreen);
             }
         }
 
@@ -98,6 +121,10 @@ namespace FiveGuysProject.UI.Manager
             {
                 targetCanvas.gameObject.SetActive(true); // if we want smooth animations, we need to create a custom class. probably out of scope
                 openMenuStack.Push(targetCanvas);
+            }
+            else
+            {
+                Debug.LogWarning("You are trying to open a canvas that has not been registered.");
             }
         }
 
@@ -117,6 +144,12 @@ namespace FiveGuysProject.UI.Manager
                 Canvas nextMenu = openMenuStack.Peek();
                 nextMenu.gameObject.SetActive(true);
             }
+        }
+
+        public void SelectAndLoadLevel(int buildIndex)
+        {
+            CloseTopScreen();
+            OnLevelRequested?.Invoke(buildIndex);
         }
     }
 }

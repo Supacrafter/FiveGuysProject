@@ -21,25 +21,26 @@ namespace FiveGuysProject.Scene.Loader
             _isLoading = false;
         }
 
-        public void LoadScene(string levelName)
+        public void LoadScene(int buildIndex)
         {
             if (_isLoading) // dont start loading a level if one is in progress
                 return;
 
             // move to a loading scene first
+            SceneManager.LoadScene(1);
 
-            StartCoroutine(LoadSceneAsync(levelName));
+            StartCoroutine(AsyncLoadProcess(buildIndex));
         }
 
-        private IEnumerator LoadSceneAsync(string levelName)
+        private IEnumerator AsyncLoadProcess(int buildIndex)
         {
             _isLoading = true;
 
-            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(levelName);
+            AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(buildIndex);
 
             while (!asyncLoad.isDone)
             {
-                // other logic
+                // other logic (progress bar)
                 yield return null;
             }
 

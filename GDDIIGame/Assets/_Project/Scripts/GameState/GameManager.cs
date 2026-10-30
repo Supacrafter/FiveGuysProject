@@ -6,6 +6,7 @@
 using System;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Scene.Loader;
+using FiveGuysProject.UI.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 
@@ -50,10 +51,12 @@ namespace FiveGuysProject.GameState.Manager
 
         private void Start()
         {
-            // input manager guranteed to be up by now
+            // other managers guranteed to be up by now
             InputManager.Instance.OnResetPressed += ResetLevel;
             InputManager.Instance.OnPausePressed += PauseGame;
             InputManager.Instance.OnUnpausePressed += UnpauseGame;
+
+            UIManager.Instance.OnLevelRequested += HandleLevelLoadRequested;
 
             if (_sceneLoader == null)
             {
@@ -70,6 +73,11 @@ namespace FiveGuysProject.GameState.Manager
                 InputManager.Instance.OnResetPressed -= ResetLevel;
                 InputManager.Instance.OnPausePressed -= PauseGame;
                 InputManager.Instance.OnUnpausePressed -= UnpauseGame;
+            }
+
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.OnLevelRequested -= HandleLevelLoadRequested;
             }
         }
 
@@ -112,6 +120,11 @@ namespace FiveGuysProject.GameState.Manager
         private void HandleSceneLoadCompleted()
         {
             OnSceneEnter?.Invoke();
+        }
+
+        private void HandleLevelLoadRequested(int buildIndex)
+        {
+            _sceneLoader.LoadScene(buildIndex);
         }
     }
 }

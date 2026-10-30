@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 7592752356522182823}
   - component: {fileID: 1396263327044674252}
   - component: {fileID: 5210217514844269168}
+  - component: {fileID: 419573180668303727}
+  - component: {fileID: 7131232634020077773}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -60,3 +62,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.GameState.Manager.GameManager
   _gamePaused: 0
+--- !u!114 &419573180668303727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7293016708599047982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2af4321a7e4a44140be1ce886a4e07be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.Scene.Loader.SceneLoader
+--- !u!114 &7131232634020077773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7293016708599047982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5f12e87797a6d4ea366b0e76cbc7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.UI.Manager.UIManager
+  registeredCanvases: []

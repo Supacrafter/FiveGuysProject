@@ -21,11 +21,11 @@ namespace FiveGuysProject.UI.SceneBroker
         [SerializeField]
         private List<CanvasMapping> localCanvases;
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        void Awake()
         {
             if (UIManager.Instance != null)
             {
+                // safe to do, UIMan will always be created by the time this runs
                 UIManager.Instance.RegisterSceneUI(localCanvases);
             }
         }
