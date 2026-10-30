@@ -18,6 +18,8 @@ namespace FiveGuysProject.PlayerInput.Manager
     {
         Player,
         PauseMenu,
+        Loading,
+        UI,
     }
 
     [DefaultExecutionOrder(-200)]
@@ -56,7 +58,7 @@ namespace FiveGuysProject.PlayerInput.Manager
         // pause menu action map
         public event Action OnUnpausePressed;
 
-        public ActionMapState CurrentActionMap { get; private set; }
+        public ActionMapState CurrentActionMapState { get; private set; }
 
         private void Awake()
         {
@@ -94,6 +96,8 @@ namespace FiveGuysProject.PlayerInput.Manager
         {
             GameManager.Instance.OnGamePause += HandleGamePaused;
             GameManager.Instance.OnGameUnpause += HandleGameUnpaused;
+            GameManager.Instance.OnSceneEnter += HandleSceneEnter;
+            GameManager.Instance.OnSceneExit += HandleSceneExit;
         }
 
         private void OnDisable()
@@ -117,6 +121,8 @@ namespace FiveGuysProject.PlayerInput.Manager
             {
                 GameManager.Instance.OnGamePause -= HandleGamePaused;
                 GameManager.Instance.OnGameUnpause -= HandleGameUnpaused;
+                GameManager.Instance.OnSceneEnter -= HandleSceneEnter;
+                GameManager.Instance.OnSceneExit -= HandleSceneExit;
             }
         }
 
@@ -133,11 +139,19 @@ namespace FiveGuysProject.PlayerInput.Manager
             {
                 case ActionMapState.Player:
                     _inputActions.Player.Enable();
-                    CurrentActionMap = ActionMapState.Player;
+                    CurrentActionMapState = ActionMapState.Player;
                     break;
-                case ActionMapState.PauseMenu:
+                case ActionMapState.PauseMenu: // TODO: Fully transition from PauseMenu to UI map once actual pause menu UI is implemented
                     _inputActions.PauseMenu.Enable();
-                    CurrentActionMap = ActionMapState.PauseMenu;
+                    CurrentActionMapState = ActionMapState.PauseMenu;
+                    break;
+                case ActionMapState.Loading:
+                    _inputActions.Loading.Enable();
+                    CurrentActionMapState = ActionMapState.Loading;
+                    break;
+                case ActionMapState.UI:
+                    _inputActions.UI.Enable();
+                    CurrentActionMapState = ActionMapState.UI;
                     break;
                 default:
                     Debug.LogWarning(
@@ -147,7 +161,7 @@ namespace FiveGuysProject.PlayerInput.Manager
                     break;
             }
 
-            OnActionMapChanged?.Invoke(CurrentActionMap);
+            OnActionMapChanged?.Invoke(CurrentActionMapState);
             Debug.Log($"InputManager: Switched active control map to: {map}");
         }
 
@@ -230,6 +244,16 @@ namespace FiveGuysProject.PlayerInput.Manager
         private void HandleGameUnpaused()
         {
             SwitchToActionMap(ActionMapState.Player);
+        }
+
+        private void HandleSceneEnter()
+        {
+            SwitchToActionMap(ActionMapState.Player);
+        }
+
+        private void HandleSceneExit()
+        {
+            SwitchToActionMap(ActionMapState.Loading);
         }
     }
 }
