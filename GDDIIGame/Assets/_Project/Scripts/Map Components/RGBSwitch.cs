@@ -26,7 +26,7 @@ namespace FiveGuysProject.MapComponents.Switch
         private void OnCollisionEnter(Collision collision)
         {
             if (collision.gameObject.CompareTag("Player"))
-            {
+            {   
                 _switchPowered = true;
                 OnSwitchHit?.Invoke(_switchPowered);
 
