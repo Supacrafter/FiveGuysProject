@@ -13,13 +13,20 @@ namespace FiveGuysProject.MapComponents.ToggleWall
     public class RGBWall : MonoBehaviour
     {
         [SerializeField]
-        private List<SwitchController> _switches;
+        private List<RGBSwitch> _switches;
 
         [SerializeField]
         private Collider _wallCollider;
 
         [SerializeField]
         private bool _enableDebugMessages;
+
+        [SerializeField]
+        private bool red;
+        [SerializeField]
+        private bool green;
+        [SerializeField]
+        private bool blue;
 
         private int _switchesOn; // represents total number of switches on that this wall listens to
 
@@ -61,6 +68,14 @@ namespace FiveGuysProject.MapComponents.ToggleWall
                     position.z = 0;
 
                     this.transform.position = position;
+                    return;
+                }
+                else if (!_switches[i].SwitchPowered)
+                {
+                    Vector3 position = this.transform.position;
+                    position.z = 1;
+
+                    this.transform.position = position;
                 }
             }
         }
@@ -75,6 +90,26 @@ namespace FiveGuysProject.MapComponents.ToggleWall
                 Debug.Log(
                     $"State Check for toggle-wall \"{gameObject.name}\":\n Collider enabled: {_wallCollider.enabled}\n Switches On: {_switchesOn}\n Switch total: {_switches.Count}"
                 );
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            Vector3 drawing = new Vector3(transform.position.x - 0.5f, transform.position.y + 0.5f, transform.position.z - 1.0f);
+            if (red && !blue && !green)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawSphere(drawing, .25f);
+            }
+            if (!red && green && !blue)
+            {
+                Gizmos.color = Color.green;
+                Gizmos.DrawSphere(drawing, .25f);
+            }
+            if (!red && !green && blue)
+            {
+                Gizmos.color = Color.blue;
+                Gizmos.DrawSphere(drawing, .25f);
             }
         }
     }
