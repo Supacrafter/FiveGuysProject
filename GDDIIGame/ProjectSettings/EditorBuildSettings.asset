@@ -12,22 +12,22 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/LoadingScene.unity
     guid: 435d4678e118f01458ea1578a85d5ab1
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 1.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 1.unity
     guid: 38321cd9cd2c5524aab10686c697e9a4
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 2.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 2.unity
     guid: 3ce47aa3ff7620e4eaa6f6ee345ee75a
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 3.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 3.unity
     guid: d7f1855cc77f59d468e870a522088b5f
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 4.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 4.unity
     guid: 41547069630918a44866739f1fd3e72e
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 5.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 5.unity
     guid: ef83cc55b5e8c7a488371601cfedaa61
   - enabled: 1
-    path: Assets/_Project/Scenes/Level 6.unity
+    path: Assets/_Project/Scenes/Sprint 4/S4 Level 6.unity
     guid: c76a6745800c4134e9c8c34e45c9ef79
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
