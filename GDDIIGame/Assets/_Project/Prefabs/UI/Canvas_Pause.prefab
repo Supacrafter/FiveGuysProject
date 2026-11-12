@@ -437,7 +437,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.UI.Views.PauseMenuUI
   mainMenuButton:
     buildIndex: 0
-    button: {fileID: 0}
+    button: {fileID: 7349537486631331541}
+  resumeGameButton: {fileID: 3305941138200228940}
 --- !u!1 &2203418047085606686
 GameObject:
   m_ObjectHideFlags: 0

@@ -59,6 +59,8 @@ namespace FiveGuysProject.UI.Manager
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnSceneEnter += HandleSceneLoaded;
+                GameManager.Instance.OnGamePause += HandleGamePause;
+                GameManager.Instance.OnGameUnpause += HandleGameUnpause;
             }
         }
 
@@ -67,6 +69,8 @@ namespace FiveGuysProject.UI.Manager
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnSceneEnter -= HandleSceneLoaded;
+                GameManager.Instance.OnGamePause -= HandleGamePause;
+                GameManager.Instance.OnGameUnpause -= HandleGameUnpause;
             }
         }
 
@@ -151,6 +155,16 @@ namespace FiveGuysProject.UI.Manager
         {
             CloseTopScreen();
             OnLevelRequested?.Invoke(buildIndex);
+        }
+
+        public void HandleGamePause()
+        {
+            OpenScreen(UIScreenType.PauseMenu);
+        }
+
+        private void HandleGameUnpause()
+        {
+            CloseTopScreen();
         }
     }
 }

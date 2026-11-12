@@ -26,23 +26,24 @@ namespace FiveGuysProject.UI.Views
 
             if (resumeGameButton != null)
             {
-                if (GameManager.Instance.GetNextLevelIndex() == 0)
+                resumeGameButton.onClick.AddListener(() =>
                 {
-                    resumeGameButton.gameObject.SetActive(false);
-                }
-                else
-                {
-                    //resumeGameButton.onClick.AddListener(
-                    //    // replace with unpause call
-                    //);
-                }
+                    GameManager.Instance.UnpauseGame();
+                });
             }
         }
 
         private void OnDestroy()
         {
-            mainMenuButton.button.onClick.RemoveAllListeners();
-            resumeGameButton.onClick.RemoveAllListeners();
+            if (mainMenuButton.button != null)
+            {
+                mainMenuButton.button.onClick.RemoveAllListeners();
+            }
+
+            if (resumeGameButton != null)
+            {
+                resumeGameButton.onClick.RemoveAllListeners();
+            }
         }
     }
 }
