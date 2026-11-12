@@ -6,7 +6,6 @@ TagManager:
   tags:
   - Wall
   - Collectible
-  - Button
   layers:
   - Default
   - TransparentFX
