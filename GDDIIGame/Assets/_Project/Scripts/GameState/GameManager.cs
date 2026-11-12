@@ -96,7 +96,7 @@ namespace FiveGuysProject.GameState.Manager
         /// <summary>
         /// Pauses the game and switches action maps to <b><c>PauseMenu</c></b>
         /// </summary>
-        private void PauseGame()
+        public void PauseGame()
         {
             // temporary pause. replace with actual pause functionality
             Time.timeScale = 0;
@@ -109,7 +109,7 @@ namespace FiveGuysProject.GameState.Manager
         /// <summary>
         /// Unpauses the game and switches action maps to <b><c>Player</c></b>
         /// </summary>
-        private void UnpauseGame()
+        public void UnpauseGame()
         {
             // temporary unpause. replace with actual unpause functionality
             Time.timeScale = 1;

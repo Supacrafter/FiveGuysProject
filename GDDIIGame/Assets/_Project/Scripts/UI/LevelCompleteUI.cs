@@ -54,8 +54,15 @@ namespace FiveGuysProject.UI.Views
 
         private void OnDestroy()
         {
-            mainMenuButton.button.onClick.RemoveAllListeners();
-            nextLevelButton.button.onClick.RemoveAllListeners();
+            if (mainMenuButton.button != null)
+            {
+                mainMenuButton.button.onClick.RemoveAllListeners();
+            }
+
+            if (nextLevelButton.button != null)
+            {
+                nextLevelButton.button.onClick.RemoveAllListeners();
+            }
         }
     }
 }
