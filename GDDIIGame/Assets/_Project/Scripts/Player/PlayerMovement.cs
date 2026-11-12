@@ -57,7 +57,6 @@ namespace FiveGuysProject.Player.Movement
 
         private void Update()
         {
-            Vector3 position = transform.position;
             if (direction == Vector2.zero)
             {
                 isMoving = false;
@@ -67,15 +66,11 @@ namespace FiveGuysProject.Player.Movement
             // If the player is moving, go off the direction that was given
             if (isMoving)
             {
+                Vector2 position = transform.position;
+
                 position.x += direction.x * speed * Time.deltaTime;
                 position.y += direction.y * speed * Time.deltaTime;
-                position.z = 0;
 
-                transform.position = position;
-            }
-            else
-            {
-                position.z = 0;
                 transform.position = position;
             }
         }
