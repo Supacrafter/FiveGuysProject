@@ -10,6 +10,7 @@ using FiveGuysProject.Scene.Loader;
 using FiveGuysProject.UI.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace FiveGuysProject.GameState.Manager
 {
@@ -28,8 +29,6 @@ namespace FiveGuysProject.GameState.Manager
         {
             get => _gamePaused;
         }
-
-        private bool _levelEndReached;
 
         private SceneLoader _sceneLoader;
 
@@ -97,7 +96,7 @@ namespace FiveGuysProject.GameState.Manager
         /// <summary>
         /// Pauses the game and switches action maps to <b><c>PauseMenu</c></b>
         /// </summary>
-        private void PauseGame()
+        public void PauseGame()
         {
             // temporary pause. replace with actual pause functionality
             Time.timeScale = 0;
@@ -110,7 +109,7 @@ namespace FiveGuysProject.GameState.Manager
         /// <summary>
         /// Unpauses the game and switches action maps to <b><c>Player</c></b>
         /// </summary>
-        private void UnpauseGame()
+        public void UnpauseGame()
         {
             // temporary unpause. replace with actual unpause functionality
             Time.timeScale = 1;
@@ -128,6 +127,25 @@ namespace FiveGuysProject.GameState.Manager
         private void HandleLevelLoadRequested(int buildIndex)
         {
             _sceneLoader.LoadScene(buildIndex);
+        }
+
+        public int GetNextLevelIndex()
+        {
+            int nextLevelIndex = SceneManager.GetActiveScene().buildIndex + 1;
+
+            if (nextLevelIndex >= SceneManager.sceneCountInBuildSettings)
+            {
+                return 0;
+            }
+            else
+            {
+                return nextLevelIndex;
+            }
+        }
+
+        public int GetCurrentLevelNumber()
+        {
+            return SceneManager.GetActiveScene().buildIndex - 1;
         }
     }
 }

@@ -1,4 +1,6 @@
+using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.UI.Manager;
+using TMPro;
 using UnityEngine;
 
 namespace FiveGuysProject.UI.Views
@@ -7,6 +9,12 @@ namespace FiveGuysProject.UI.Views
     {
         [SerializeField]
         private LevelButtonContext mainMenuButton;
+
+        [SerializeField]
+        private LevelButtonContext nextLevelButton;
+
+        [SerializeField]
+        private TMP_Text levelCompleteText;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -17,11 +25,44 @@ namespace FiveGuysProject.UI.Views
                     () => UIManager.Instance.SelectAndLoadLevel(mainMenuButton.buildIndex)
                 );
             }
+
+            if (nextLevelButton.button != null)
+            {
+                if (GameManager.Instance.GetNextLevelIndex() == 0)
+                {
+                    nextLevelButton.button.gameObject.SetActive(false);
+                }
+                else
+                {
+                    nextLevelButton.button.onClick.AddListener(
+                        () =>
+                            UIManager.Instance.SelectAndLoadLevel(
+                                GameManager.Instance.GetNextLevelIndex()
+                            )
+                    );
+                }
+
+                nextLevelButton.buildIndex = GameManager.Instance.GetNextLevelIndex();
+            }
+
+            if (levelCompleteText != null)
+            {
+                levelCompleteText.text =
+                    $"Level {GameManager.Instance.GetCurrentLevelNumber()} complete";
+            }
         }
 
         private void OnDestroy()
         {
-            mainMenuButton.button.onClick.RemoveAllListeners();
+            if (mainMenuButton.button != null)
+            {
+                mainMenuButton.button.onClick.RemoveAllListeners();
+            }
+
+            if (nextLevelButton.button != null)
+            {
+                nextLevelButton.button.onClick.RemoveAllListeners();
+            }
         }
     }
 }
