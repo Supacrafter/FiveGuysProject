@@ -17,6 +17,7 @@ namespace FiveGuysProject.PlayerInput.Manager
     public enum ActionMapState
     {
         Player,
+        PauseMenu,
         Loading,
         UI,
     }
@@ -93,6 +94,7 @@ namespace FiveGuysProject.PlayerInput.Manager
 
         private void Start()
         {
+            GameManager.Instance.OnGamePause += HandleGamePaused;
             GameManager.Instance.OnGameUnpause += HandleGameUnpaused;
             GameManager.Instance.OnSceneEnter += HandleSceneEnter;
             GameManager.Instance.OnSceneExit += HandleSceneExit;
@@ -117,6 +119,7 @@ namespace FiveGuysProject.PlayerInput.Manager
         {
             if (GameManager.Instance != null)
             {
+                GameManager.Instance.OnGamePause -= HandleGamePaused;
                 GameManager.Instance.OnGameUnpause -= HandleGameUnpaused;
                 GameManager.Instance.OnSceneEnter -= HandleSceneEnter;
                 GameManager.Instance.OnSceneExit -= HandleSceneExit;
@@ -137,6 +140,10 @@ namespace FiveGuysProject.PlayerInput.Manager
                 case ActionMapState.Player:
                     _inputActions.Player.Enable();
                     CurrentActionMapState = ActionMapState.Player;
+                    break;
+                case ActionMapState.PauseMenu: // TODO: Fully transition from PauseMenu to UI map once actual pause menu UI is implemented
+                    _inputActions.PauseMenu.Enable();
+                    CurrentActionMapState = ActionMapState.PauseMenu;
                     break;
                 case ActionMapState.Loading:
                     _inputActions.Loading.Enable();
@@ -227,6 +234,11 @@ namespace FiveGuysProject.PlayerInput.Manager
         private void ProcessUnpauseInput(InputAction.CallbackContext ctx)
         {
             OnUnpausePressed?.Invoke();
+        }
+
+        private void HandleGamePaused()
+        {
+            SwitchToActionMap(ActionMapState.PauseMenu);
         }
 
         private void HandleGameUnpaused()
