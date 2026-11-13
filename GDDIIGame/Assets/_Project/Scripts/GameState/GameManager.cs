@@ -4,7 +4,6 @@
  */
 
 using System;
-using FiveGuysProject.MapComponents.EndOfLevel;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Scene.Loader;
 using FiveGuysProject.UI.Manager;
@@ -81,6 +80,7 @@ namespace FiveGuysProject.GameState.Manager
             {
                 UIManager.Instance.OnLevelRequested -= HandleLevelLoadRequested;
             }
+
         }
 
         /// <summary>
@@ -121,6 +121,10 @@ namespace FiveGuysProject.GameState.Manager
 
         private void HandleSceneLoadCompleted()
         {
+            // Time.timeScale persists across scene loads, so reset it without
+            // raising the pause-menu events when entering a new scene.
+            Time.timeScale = 1;
+            _gamePaused = false;
             OnSceneEnter?.Invoke();
         }
 

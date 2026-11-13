@@ -140,10 +140,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 0}
-  _wallCollider: {fileID: 0}
+  _color: 1
+  _wallCollider: {fileID: 8798999056586081305}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
+--- !u!65 &8798999056586081305 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 3209148065768547810, guid: 633300fecc451224f9e58263f6633a20, type: 3}
+  m_PrefabInstance: {fileID: 6239029388840247803}
+  m_PrefabAsset: {fileID: 0}

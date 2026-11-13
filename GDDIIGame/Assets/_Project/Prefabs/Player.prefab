@@ -139,7 +139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.PlayerMovement
   startPosition: {fileID: 0}
   endPosition: {fileID: 0}
-  speed: 5
+  speed: 13
   canMove: 1
   isMoving: 0
   direction: {x: 0, y: 0}

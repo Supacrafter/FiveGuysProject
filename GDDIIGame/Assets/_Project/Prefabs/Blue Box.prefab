@@ -140,10 +140,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 0}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1

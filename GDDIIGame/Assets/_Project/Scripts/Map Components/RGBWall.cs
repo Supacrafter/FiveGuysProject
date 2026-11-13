@@ -4,16 +4,16 @@
  */
 
 using System.Collections.Generic;
-using FiveGuysProject.MapComponents.Switch;
+using FiveGuysProject.MapComponents;
 using UnityEngine;
 
 namespace FiveGuysProject.MapComponents.ToggleWall
 {
-    [DefaultExecutionOrder(10), RequireComponent(typeof(Collider))]
+    [RequireComponent(typeof(Collider))]
     public class RGBWall : MonoBehaviour
     {
         [SerializeField]
-        private List<RGBSwitch> _switches;
+        private RGBColor _color;
 
         [SerializeField]
         private Collider _wallCollider;
@@ -21,96 +21,113 @@ namespace FiveGuysProject.MapComponents.ToggleWall
         [SerializeField]
         private bool _enableDebugMessages;
 
-        [SerializeField]
-        private bool red;
-        [SerializeField]
-        private bool green;
-        [SerializeField]
-        private bool blue;
+        private Renderer[] _renderers;
+        private bool _colorIsActive = true;
 
-        private int _switchesOn; // represents total number of switches on that this wall listens to
+        public RGBColor Color => _color;
 
-        private void Start()
+        private void Awake()
         {
-
-            Vector3 position = this.transform.position;
-            position.z = 0.5f;
-
-            this.transform.position = position;
-
-            // grab a wall collider if none is assigned in inspector
             if (_wallCollider == null)
             {
                 _wallCollider = GetComponent<Collider>();
             }
 
-            for (int i = 0; i < _switches.Count; i++)
-            {
-                _switchesOn += _switches[i].SwitchPowered ? 1 : 0; // starting number of ON switches
-                _switches[i].OnSwitchHit += HandleSwitchToggle;
-            }
-            CheckToggleState(); // check if it should be turned on/off initially on start
+            _renderers = GetComponentsInChildren<Renderer>(true);
         }
 
-        private void HandleSwitchToggle(bool toggleState)
+        private void OnEnable()
         {
-            _switchesOn += toggleState ? 1 : -1;
-            CheckToggleState();
-        }
-
-        private void Update()
-        {
-            for (int i = 0; i < _switches.Count; i++)
+            if (RGBSwitchManager.Instance != null)
             {
-                if (_switches[i].SwitchPowered)
-                {
-                    Vector3 position = this.transform.position;
-                    position.z = 0;
-
-                    this.transform.position = position;
-                    return;
-                }
-                else if (!_switches[i].SwitchPowered)
-                {
-                    Vector3 position = this.transform.position;
-                    position.z = 1;
-
-                    this.transform.position = position;
-                }
+                RGBSwitchManager.Instance.RegisterWall(this);
             }
         }
 
-        private void CheckToggleState()
+        private void OnDisable()
         {
-            // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
-            _wallCollider.enabled = _switchesOn != _switches.Count;
+            if (RGBSwitchManager.Instance != null)
+            {
+                RGBSwitchManager.Instance.UnregisterWall(this);
+            }
+        }
+
+        public void Refresh(IReadOnlyList<Switch.RGBSwitch> switches)
+        {
+            if (!_colorIsActive)
+            {
+                _wallCollider.enabled = false;
+                return;
+            }
+
+            int poweredSwitchCount = 0;
+
+            for (int i = 0; i < switches.Count; i++)
+            {
+                if (switches[i].SwitchPowered)
+                {
+                    poweredSwitchCount++;
+                }
+            }
+
+            // Preserve the previous behavior:
+            // the wall becomes passable when every switch of its color is on.
+            bool wallIsDisabled = switches.Count > 0 && poweredSwitchCount == switches.Count;
+
+            _wallCollider.enabled = !wallIsDisabled;
+
+            Vector3 position = transform.position;
+            position.z = poweredSwitchCount > 0 ? 0f : 1f;
+            transform.position = position;
 
             if (_enableDebugMessages)
             {
                 Debug.Log(
-                    $"State Check for toggle-wall \"{gameObject.name}\":\n Collider enabled: {_wallCollider.enabled}\n Switches On: {_switchesOn}\n Switch total: {_switches.Count}"
+                    $"Wall '{name}' refreshed. "
+                        + $"Color: {_color}, "
+                        + $"Collider enabled: {_wallCollider.enabled}, "
+                        + $"Powered switches: {poweredSwitchCount}/{switches.Count}"
                 );
             }
         }
 
+        public void SetColorActive(bool active)
+        {
+            _colorIsActive = active;
+
+            for (int i = 0; i < _renderers.Length; i++)
+            {
+                _renderers[i].enabled = active;
+            }
+
+            if (!active)
+            {
+                _wallCollider.enabled = false;
+                return;
+            }
+
+            Refresh(
+                RGBSwitchManager.Instance.GetSwitchesForColor(_color)
+            );
+        }
+
         private void OnDrawGizmos()
         {
-            Vector3 drawing = new Vector3(transform.position.x - 0.5f, transform.position.y + 0.5f, transform.position.z - 1.0f);
-            if (red && !blue && !green)
+            Gizmos.color = _color switch
             {
-                Gizmos.color = Color.red;
-                Gizmos.DrawSphere(drawing, .25f);
-            }
-            if (!red && green && !blue)
-            {
-                Gizmos.color = Color.green;
-                Gizmos.DrawSphere(drawing, .25f);
-            }
-            if (!red && !green && blue)
-            {
-                Gizmos.color = Color.blue;
-                Gizmos.DrawSphere(drawing, .25f);
-            }
+                RGBColor.Red => UnityEngine.Color.red,
+                RGBColor.Blue => UnityEngine.Color.blue,
+                RGBColor.Green => UnityEngine.Color.green,
+                _ => UnityEngine.Color.white,
+            };
+
+            Vector3 drawing = new Vector3(
+                transform.position.x - 0.5f,
+                transform.position.y + 0.5f,
+                transform.position.z - 1.0f
+            );
+
+            Gizmos.DrawSphere(drawing, 0.25f);
         }
     }
 }

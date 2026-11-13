@@ -124,6 +124,11 @@ namespace FiveGuysProject.UI.Manager
         {
             if (canvasCache.TryGetValue(type, out Canvas targetCanvas))
             {
+                if (openMenuStack.Contains(targetCanvas))
+                {
+                    return;
+                }
+
                 targetCanvas.gameObject.SetActive(true); // if we want smooth animations, we need to create a custom class. probably out of scope
                 openMenuStack.Push(targetCanvas);
             }

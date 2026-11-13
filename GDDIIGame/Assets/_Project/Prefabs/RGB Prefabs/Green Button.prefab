@@ -56,6 +56,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4493702790369725694, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: _color
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8047037931252927749, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -64,28 +68,5 @@ PrefabInstance:
     - {fileID: 8035458366453797599, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4768577244350723282}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
---- !u!1 &180716608736514095 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
-  m_PrefabInstance: {fileID: 938775029800663721}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4768577244350723282
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 180716608736514095}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
-  _switchPowered: 0
-  _switches:
-  - {fileID: 0}

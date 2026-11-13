@@ -5,6 +5,7 @@
 
 using System.Collections.Generic;
 using FiveGuysProject.GameState.Manager;
+using FiveGuysProject.MapComponents.ToggleWall;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
@@ -12,6 +13,7 @@ using UnityEngine;
 namespace FiveGuysProject.Player.Movement
 {
     // should rename file to better match naming conventions
+    [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
     public class PlayerMovement : MonoBehaviour
     {
         [SerializeField]
@@ -36,7 +38,25 @@ namespace FiveGuysProject.Player.Movement
         [SerializeField, InspectorReadOnly]
         private Vector2 previousDirection;
 
+        [SerializeField, Min(0f)]
+        private float wallClearance = 0.02f;
+
         private List<GameObject> collected = new List<GameObject>();
+        private Rigidbody _rigidbody;
+        private SphereCollider _playerCollider;
+        private Vector2 _bufferedDirection;
+        private bool _canApplyBufferedDirection;
+
+        private void Awake()
+        {
+            _rigidbody = GetComponent<Rigidbody>();
+            _playerCollider = GetComponent<SphereCollider>();
+
+            _rigidbody.useGravity = false;
+            _rigidbody.constraints |= RigidbodyConstraints.FreezePositionZ
+                | RigidbodyConstraints.FreezeRotation;
+            _rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        }
 
         private void Start()
         {
@@ -55,60 +75,94 @@ namespace FiveGuysProject.Player.Movement
             GameManager.Instance.OnLevelReset -= Reset;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
-            Vector3 position = transform.position;
-            if (direction == Vector2.zero)
+            if (_canApplyBufferedDirection && _bufferedDirection != Vector2.zero)
             {
-                isMoving = false;
-                canMove = true;
+                Vector3 bufferedDirection = new Vector3(
+                    _bufferedDirection.x,
+                    _bufferedDirection.y,
+                    0f
+                );
+
+                if (!TryGetWallHit(bufferedDirection, speed * Time.fixedDeltaTime, out _))
+                {
+                    direction = _bufferedDirection;
+                    _bufferedDirection = Vector2.zero;
+                    _canApplyBufferedDirection = false;
+                    canMove = false;
+                    isMoving = true;
+                }
             }
 
-            // If the player is moving, go off the direction that was given
-            if (isMoving)
+            if (!isMoving || direction == Vector2.zero)
             {
-                position.x += direction.x * speed * Time.deltaTime;
-                position.y += direction.y * speed * Time.deltaTime;
-                position.z = 0;
-
-                transform.position = position;
+                return;
             }
-            else
+
+            Vector3 moveDirection = new Vector3(direction.x, direction.y, 0f).normalized;
+            float moveDistance = speed * Time.fixedDeltaTime;
+            float allowedDistance = moveDistance;
+            bool hitWall = TryGetWallHit(moveDirection, moveDistance, out RaycastHit wallHit);
+
+            if (hitWall)
             {
-                position.z = 0;
-                transform.position = position;
+                allowedDistance = Mathf.Max(0f, wallHit.distance - wallClearance);
+            }
+
+            Vector3 targetPosition = _rigidbody.position + moveDirection * allowedDistance;
+            targetPosition.z = 0f;
+
+            if (hitWall)
+            {
+                targetPosition = SnapBehindWall(targetPosition, moveDirection);
+            }
+
+            _rigidbody.MovePosition(targetPosition);
+
+            if (hitWall)
+            {
+                StopMovement();
             }
         }
 
         private void MovePlayer(Vector2 moveInput)
         {
-            // If the player isn't moving and can move then it will move in the given direction
-            if (canMove && !isMoving && previousDirection != moveInput)
+            if (moveInput == Vector2.zero)
             {
-                direction = moveInput;
-                canMove = false;
-                isMoving = true;
+                return;
             }
 
-            Debug.Log($"Moving Player! (Input: {moveInput}");
+            Vector2 cardinalDirection = Mathf.Abs(moveInput.x) >= Mathf.Abs(moveInput.y)
+                ? new Vector2(Mathf.Sign(moveInput.x), 0f)
+                : new Vector2(0f, Mathf.Sign(moveInput.y));
+
+            if (isMoving)
+            {
+                _bufferedDirection = cardinalDirection == direction
+                    ? Vector2.zero
+                    : cardinalDirection;
+                return;
+            }
+
+            direction = cardinalDirection;
+            _bufferedDirection = Vector2.zero;
+            _canApplyBufferedDirection = false;
+            canMove = false;
+            isMoving = true;
         }
 
         private void OnCollisionEnter(Collision collision)
         {
-            // If the object it collided with is a wall then it stops
-            if (collision.gameObject.CompareTag("Wall"))
+            if (IsWall(collision.collider))
             {
-                Debug.Log($"Collided with {collision.gameObject.name}");
-                isMoving = false;
-                canMove = true;
+                Vector3 moveDirection = new Vector3(direction.x, direction.y, 0f).normalized;
+                if (moveDirection != Vector3.zero)
+                {
+                    _rigidbody.MovePosition(SnapBehindWall(_rigidbody.position, moveDirection));
+                }
 
-                Vector2 position = transform.position;
-
-                position -= direction * 0.1f;
-
-                transform.position = position;
-                previousDirection = direction;
-                direction = Vector2.zero;
+                StopMovement();
             }
 
             if (collision.gameObject.CompareTag("Collectible"))
@@ -118,14 +172,123 @@ namespace FiveGuysProject.Player.Movement
             }
         }
 
+        private bool TryGetWallHit(Vector3 moveDirection, float moveDistance, out RaycastHit nearestHit)
+        {
+            Bounds colliderBounds = _playerCollider.bounds;
+            float radius = Mathf.Max(
+                colliderBounds.extents.x,
+                colliderBounds.extents.y,
+                colliderBounds.extents.z
+            );
+
+            RaycastHit[] hits = Physics.SphereCastAll(
+                colliderBounds.center,
+                radius,
+                moveDirection,
+                moveDistance + wallClearance,
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore
+            );
+
+            nearestHit = default;
+            float nearestDistance = float.PositiveInfinity;
+
+            for (int i = 0; i < hits.Length; i++)
+            {
+                if (hits[i].rigidbody == _rigidbody || !IsWall(hits[i].collider))
+                {
+                    continue;
+                }
+
+                if (hits[i].distance < nearestDistance)
+                {
+                    nearestDistance = hits[i].distance;
+                    nearestHit = hits[i];
+                }
+            }
+
+            return nearestDistance < float.PositiveInfinity;
+        }
+
+        private Vector3 SnapBehindWall(Vector3 position, Vector3 moveDirection)
+        {
+            Bounds colliderBounds = _playerCollider.bounds;
+            Vector3 colliderOffset = colliderBounds.center - _rigidbody.position;
+            float radius = Mathf.Max(
+                colliderBounds.extents.x,
+                colliderBounds.extents.y,
+                colliderBounds.extents.z
+            );
+
+            for (float backoff = wallClearance; backoff <= 2f; backoff += 0.1f)
+            {
+                Vector3 candidate = position - moveDirection * backoff;
+                candidate.x = Mathf.Round(candidate.x);
+                candidate.y = Mathf.Round(candidate.y);
+                candidate.z = 0f;
+
+                bool candidateIsAheadOfCollision =
+                    Vector3.Dot(candidate - position, moveDirection) > 0f;
+
+                if (!candidateIsAheadOfCollision && IsGridPositionClear(candidate, colliderOffset, radius))
+                {
+                    return candidate;
+                }
+            }
+
+            position -= moveDirection * wallClearance;
+            position.z = 0f;
+            return position;
+        }
+
+        private bool IsGridPositionClear(Vector3 position, Vector3 colliderOffset, float radius)
+        {
+            Collider[] overlaps = Physics.OverlapSphere(
+                position + colliderOffset,
+                Mathf.Max(0f, radius - wallClearance),
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore
+            );
+
+            for (int i = 0; i < overlaps.Length; i++)
+            {
+                if (overlaps[i].attachedRigidbody != _rigidbody && IsWall(overlaps[i]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static bool IsWall(Collider collider)
+        {
+            return collider.CompareTag("Wall") || collider.GetComponentInParent<RGBWall>() != null;
+        }
+
+        private void StopMovement()
+        {
+            previousDirection = direction;
+            direction = Vector2.zero;
+            isMoving = false;
+            canMove = true;
+            _canApplyBufferedDirection = _bufferedDirection != Vector2.zero;
+        }
+
         /// <summary>
         /// Reset Player's movement
         /// </summary>
         private void Reset()
         {
-            transform.position = startPosition.transform.position;
+            Vector3 start = startPosition.transform.position;
+            start.z = 0f;
+            _rigidbody.position = start;
+            _rigidbody.linearVelocity = Vector3.zero;
+            _rigidbody.angularVelocity = Vector3.zero;
             direction = Vector2.zero;
             previousDirection = Vector2.zero;
+            _bufferedDirection = Vector2.zero;
+            _canApplyBufferedDirection = false;
             isMoving = false;
             canMove = true;
 
@@ -134,6 +297,8 @@ namespace FiveGuysProject.Player.Movement
                 collected[i].SetActive(true);
             }
             collected.Clear();
+
+            Physics.SyncTransforms();
         }
 
         private void OnDrawGizmos()

@@ -118,6 +118,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6700525109114483251}
   m_SourcePrefab: {fileID: 100100000, guid: 633300fecc451224f9e58263f6633a20, type: 3}
+--- !u!65 &4650041868220583169 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 3209148065768547810, guid: 633300fecc451224f9e58263f6633a20, type: 3}
+  m_PrefabInstance: {fileID: 7782619659093633251}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5795004528381480857 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4353457684742809466, guid: 633300fecc451224f9e58263f6633a20, type: 3}
@@ -135,13 +140,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 0}
-  _wallCollider: {fileID: 0}
+  _color: 0
+  _wallCollider: {fileID: 4650041868220583169}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!4 &6566298038787446051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3972533442078997952, guid: 633300fecc451224f9e58263f6633a20, type: 3}

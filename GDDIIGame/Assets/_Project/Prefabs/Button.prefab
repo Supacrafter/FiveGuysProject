@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 2949621247751976420}
   - component: {fileID: 8047037931252927749}
   - component: {fileID: 6563262730025088638}
-  - component: {fileID: 8035458366453797599}
+  - component: {fileID: 4493702790369725694}
   m_Layer: 0
   m_Name: Button
-  m_TagString: Collectible
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6ee4e2964f5e6a64f9078a216cbf8b3f, type: 2}
+  - {fileID: 2100000, guid: e38db075bd231a74d9bef6c712100329, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -113,7 +113,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8035458366453797599
+--- !u!114 &4493702790369725694
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,7 +122,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 1118364018353285766}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f2c93da237c5fe4899ccac0192f635f, type: 3}
+  m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.SwitchController
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
+  _color: 0
   _switchPowered: 0
