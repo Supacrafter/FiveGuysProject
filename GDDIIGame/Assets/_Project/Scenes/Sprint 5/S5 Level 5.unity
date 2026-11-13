@@ -210,9 +210,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1877203547}
   - {fileID: 412293188}
-  - {fileID: 79153312}
+  - {fileID: 1488116197}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &31138390
@@ -423,13 +422,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1 &50493832 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4353457684742809466, guid: 633300fecc451224f9e58263f6633a20, type: 3}
@@ -452,13 +447,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &59567869
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -707,22 +698,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 77135601}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &79153312 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-  m_PrefabInstance: {fileID: 8883818948608333369}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &79153313 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4768577244350723282, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-  m_PrefabInstance: {fileID: 8883818948608333369}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
 --- !u!1001 &82412188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2419,14 +2394,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &246941450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2513,14 +2483,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &264614434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2822,6 +2787,113 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 289596186}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &293118567
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1361545205}
+    m_Modifications:
+    - target: {fileID: 1441348059925134955, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_Name
+      value: Canvas_Pause
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+--- !u!223 &293118568 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 1726902679332011557, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+  m_PrefabInstance: {fileID: 293118567}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &293118569 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 6925017442816450982, guid: 2990e0c0f48530e4fb15a5794b2eef1c, type: 3}
+  m_PrefabInstance: {fileID: 293118567}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &313633661
 PrefabInstance:
@@ -3617,13 +3689,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &370367316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4377,9 +4445,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
+  _color: 0
   _switchPowered: 0
-  _switches:
-  - {fileID: 79153313}
 --- !u!4 &412293188 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
@@ -4649,13 +4716,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
+--- !u!1001 &429338482
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 180716608736514095, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_Name
+      value: Blue Button
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 22
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1584430825311247795, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 59b01afc24555074cbbb2bc2019bebf1, type: 3}
 --- !u!1001 &430846289
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4727,6 +4847,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 431534137}
+  - component: {fileID: 431534139}
+  - component: {fileID: 431534138}
   m_Layer: 0
   m_Name: End
   m_TagString: Untagged
@@ -4750,6 +4872,39 @@ Transform:
   - {fileID: 2083754108}
   m_Father: {fileID: 394546762}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &431534138
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431534136}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &431534139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 431534136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b4552577b5e8ab42810efc873d015d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.EndOfLevel.EndOfLevelController
 --- !u!1001 &433923101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5322,14 +5477,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &477453071
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6746,13 +6896,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &624959508
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6931,11 +7077,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!4 &629717447 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-  m_PrefabInstance: {fileID: 5070996517220011978}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &635808644
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7082,14 +7223,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &645922547
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7276,6 +7412,113 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 657969855}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &666837723
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1361545205}
+    m_Modifications:
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6870974721714611378, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+      propertyPath: m_Name
+      value: Canvas_LevelComplete
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+--- !u!223 &666837724 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 7307261644313897684, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+  m_PrefabInstance: {fileID: 666837723}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &666837725 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3904148879056133922, guid: e4038d5e54e158d449bee0c461a3a7bd, type: 3}
+  m_PrefabInstance: {fileID: 666837723}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &668269112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7422,14 +7665,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &671074168
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8286,14 +8524,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &728128722
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8385,7 +8618,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 629717447}
   - {fileID: 719712140}
   - {fileID: 231641834}
   - {fileID: 363212248}
@@ -8405,6 +8637,68 @@ Transform:
   - {fileID: 422318266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &731235656
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1361545205}
+    m_Modifications:
+    - target: {fileID: 2738398610139843165, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_Name
+      value: Red Box
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+--- !u!4 &731235657 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4777014116317466779, guid: 14b4f589305694847b0da172b1ea36f3, type: 3}
+  m_PrefabInstance: {fileID: 731235656}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &734893454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8739,14 +9033,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &792854012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9192,13 +9481,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1 &846359870
 GameObject:
   m_ObjectHideFlags: 0
@@ -9527,13 +9812,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &878385837
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9937,7 +10218,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1954890392}
   - {fileID: 1805221789}
   - {fileID: 347358407}
   - {fileID: 2017756177}
@@ -10041,13 +10321,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1 &936477209
 GameObject:
   m_ObjectHideFlags: 0
@@ -10244,14 +10520,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &976835823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10460,13 +10731,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1000349556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10675,13 +10942,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1007640470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10830,13 +11093,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1020679578
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11419,13 +11678,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1105570036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12492,14 +12747,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1201677262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12759,13 +13009,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1245670279
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13828,14 +14074,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1 &1318991038
 GameObject:
   m_ObjectHideFlags: 0
@@ -14376,6 +14617,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 1349830075}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1361545203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1361545205}
+  - component: {fileID: 1361545204}
+  m_Layer: 0
+  m_Name: Ui_Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1361545204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361545203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e9950960eb93674db173f102cc07319, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.UI.SceneBroker.SceneUIBroker
+  localCanvases:
+  - screenType: 5
+    canvas: {fileID: 666837724}
+  - screenType: 2
+    canvas: {fileID: 293118568}
+--- !u!4 &1361545205
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361545203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 666837725}
+  - {fileID: 293118569}
+  - {fileID: 731235657}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1370958906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14841,14 +15134,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1427854238
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14995,13 +15283,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1438206213
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15088,13 +15372,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1445495994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15349,6 +15629,99 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 1477954981}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1488116196
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 15874191}
+    m_Modifications:
+    - target: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_Name
+      value: Red Button (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8047037931252927749, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e38db075bd231a74d9bef6c712100329, type: 2}
+    m_RemovedComponents:
+    - {fileID: 8035458366453797599, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1488116199}
+  m_SourcePrefab: {fileID: 100100000, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+--- !u!4 &1488116197 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1799809939021850394, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+  m_PrefabInstance: {fileID: 1488116196}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1488116198 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1118364018353285766, guid: 210fb48a89ff1fa40a6c59501027a633, type: 3}
+  m_PrefabInstance: {fileID: 1488116196}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1488116199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1488116198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
+  _color: 0
+  _switchPowered: 0
 --- !u!1001 &1489690636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15863,14 +16236,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1524506559
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16967,13 +17335,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1001 &1627486471
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19022,14 +19386,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1820765691
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19354,14 +19713,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1852269406
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19729,22 +20083,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 1865554500}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1877203547 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-  m_PrefabInstance: {fileID: 6315515157281826061}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1877203552 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5778202265039105749, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-  m_PrefabInstance: {fileID: 6315515157281826061}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e3975dec5ded09f45aaf80cf307cbf78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.Switch.RGBSwitch
 --- !u!1001 &1885099137
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20229,11 +20567,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a080051ddbea1c64f82508d38941b892, type: 3}
   m_PrefabInstance: {fileID: 1952590043}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1954890392 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-  m_PrefabInstance: {fileID: 4473833739095484110}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1955163276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20670,14 +21003,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &1986154118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21772,13 +22100,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 79153313}
+  _color: 1
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 0
-  green: 0
-  blue: 1
 --- !u!1 &2055013214
 GameObject:
   m_ObjectHideFlags: 0
@@ -22037,14 +22361,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &2068383286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22623,14 +22942,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c534750b658a33241abebb246e0ebee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.ToggleWall.RGBWall
-  _switches:
-  - {fileID: 1877203552}
-  - {fileID: 412293184}
+  _color: 0
   _wallCollider: {fileID: 0}
   _enableDebugMessages: 0
-  red: 1
-  green: 0
-  blue: 0
 --- !u!1001 &2106157554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23174,258 +23488,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1444144806}
   m_SourcePrefab: {fileID: 100100000, guid: 633300fecc451224f9e58263f6633a20, type: 3}
---- !u!1001 &4473833739095484110
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 927800653}
-    m_Modifications:
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 603108705479076927, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2831660996481745782, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: '_switches.Array.data[0]'
-      value: 
-      objectReference: {fileID: 79153313}
-    - target: {fileID: 8488533656921723465, guid: a066135b0134033488f89252670ec6bb, type: 3}
-      propertyPath: m_Name
-      value: Blue Box
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a066135b0134033488f89252670ec6bb, type: 3}
---- !u!1001 &5070996517220011978
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 730113760}
-    m_Modifications:
-    - target: {fileID: 2738398610139843165, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_Name
-      value: Red Box
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4777014116317466779, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6700525109114483251, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: '_switches.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1877203552}
-    - target: {fileID: 6700525109114483251, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
-      propertyPath: '_switches.Array.data[1]'
-      value: 
-      objectReference: {fileID: 412293184}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ef8e0acd8b64cc540b59c7f8df03aa9f, type: 3}
---- !u!1001 &6315515157281826061
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 15874191}
-    m_Modifications:
-    - target: {fileID: 262294752593959736, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_Name
-      value: Red Button
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1503309526455293604, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5778202265039105749, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
-      propertyPath: '_switches.Array.data[0]'
-      value: 
-      objectReference: {fileID: 79153313}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 96c948aabd960ba4f9707c5b82038dd3, type: 3}
---- !u!1001 &8883818948608333369
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 15874191}
-    m_Modifications:
-    - target: {fileID: 180716608736514095, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_Name
-      value: Blue Button
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 22
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -6
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1584430825311247795, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4768577244350723282, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: '_switches.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1877203552}
-    - target: {fileID: 4768577244350723282, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
-      propertyPath: '_switches.Array.data[1]'
-      value: 
-      objectReference: {fileID: 412293184}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0e2c3c347d01bf44fb431563fd04e54a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -23440,3 +23502,5 @@ SceneRoots:
   - {fileID: 927800653}
   - {fileID: 15874191}
   - {fileID: 210629595}
+  - {fileID: 429338482}
+  - {fileID: 1361545205}
