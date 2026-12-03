@@ -4532,6 +4532,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1954958551}
     m_Modifications:
+    - target: {fileID: 17144197883644404, guid: be4c5a4b112d9f447804ee535576be0e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: e5967995265c36240b6646c086008cf4, type: 2}
     - target: {fileID: 5494388888686791056, guid: be4c5a4b112d9f447804ee535576be0e, type: 3}
       propertyPath: m_Name
       value: Start
