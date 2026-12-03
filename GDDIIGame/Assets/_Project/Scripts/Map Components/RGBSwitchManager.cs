@@ -4,6 +4,7 @@ using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.MapComponents.Switch;
 using FiveGuysProject.MapComponents.ToggleWall;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace FiveGuysProject.MapComponents
 {
@@ -17,6 +18,13 @@ namespace FiveGuysProject.MapComponents
     [DefaultExecutionOrder(-100)]
     public sealed class RGBSwitchManager : MonoBehaviour
     {
+        [Serializable]
+        private struct SceneStartingColor
+        {
+            public int buildIndex;
+            public RGBColor color;
+        }
+
         public static RGBSwitchManager Instance { get; private set; }
 
         private readonly Dictionary<RGBColor, List<RGBSwitch>> _switchesByColor = new();
@@ -25,8 +33,11 @@ namespace FiveGuysProject.MapComponents
         [SerializeField]
         private RGBColor _startingColor = RGBColor.Red;
 
+        [SerializeField]
+        private List<SceneStartingColor> _sceneStartingColors = new();
+
+        private RGBColor _currentStartingColor;
         private RGBColor? _activeColor;
-        private bool _hasActivatedSwitch;
 
         private void Awake()
         {
@@ -37,7 +48,8 @@ namespace FiveGuysProject.MapComponents
             }
 
             Instance = this;
-            _activeColor = _startingColor;
+            _currentStartingColor = _startingColor;
+            _activeColor = _currentStartingColor;
 
             foreach (RGBColor color in Enum.GetValues(typeof(RGBColor)))
             {
@@ -52,7 +64,11 @@ namespace FiveGuysProject.MapComponents
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnLevelReset += ResetSwitchSystem;
+                GameManager.Instance.OnSceneExit += ResetForScene;
+                GameManager.Instance.OnSceneEnter += HandleSceneEntered;
             }
+
+            HandleSceneEntered();
         }
 
         private void OnDestroy()
@@ -62,6 +78,8 @@ namespace FiveGuysProject.MapComponents
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.OnLevelReset -= ResetSwitchSystem;
+                    GameManager.Instance.OnSceneExit -= ResetForScene;
+                    GameManager.Instance.OnSceneEnter -= HandleSceneEntered;
                 }
 
                 Instance = null;
@@ -80,14 +98,34 @@ namespace FiveGuysProject.MapComponents
                 }
             }
 
-            _activeColor = null;
-            _hasActivatedSwitch = false;
+            _activeColor = _currentStartingColor;
             ApplyVisibility();
 
             foreach (RGBColor color in Enum.GetValues(typeof(RGBColor)))
             {
                 RefreshWalls(color);
             }
+        }
+
+        private void ResetForScene(int buildIndex)
+        {
+            _currentStartingColor = _startingColor;
+
+            for (int i = 0; i < _sceneStartingColors.Count; i++)
+            {
+                if (_sceneStartingColors[i].buildIndex == buildIndex)
+                {
+                    _currentStartingColor = _sceneStartingColors[i].color;
+                    break;
+                }
+            }
+
+            ResetSwitchSystem();
+        }
+
+        private void HandleSceneEntered()
+        {
+            ResetForScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void RegisterSwitch(RGBSwitch rgbSwitch)
@@ -172,7 +210,6 @@ namespace FiveGuysProject.MapComponents
                 }
             }
 
-            _hasActivatedSwitch = true;
             _activeColor = activatedSwitch.Color;
             ApplyVisibility();
             RefreshWalls(activatedSwitch.Color);
@@ -192,9 +229,7 @@ namespace FiveGuysProject.MapComponents
                 List<RGBSwitch> switches = _switchesByColor[color];
                 for (int i = 0; i < switches.Count; i++)
                 {
-                    // The active color's switches disappear after activation.
-                    // Switches of the other colors remain available to the player.
-                    bool switchIsVisible = !_hasActivatedSwitch || !colorIsActive;
+                    bool switchIsVisible = !colorIsActive;
                     switches[i].SetVisible(switchIsVisible);
                 }
 

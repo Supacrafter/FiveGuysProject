@@ -41,10 +41,12 @@ namespace FiveGuysProject.Player.Movement
         [SerializeField, Min(0f)]
         private float wallClearance = 0.02f;
 
-        private List<GameObject> collected = new List<GameObject>();
+        [SerializeField, Min(0f)]
+        private float bufferedInputDuration = 0.12f;
         private Rigidbody _rigidbody;
         private SphereCollider _playerCollider;
         private Vector2 _bufferedDirection;
+        private float _timeOfLastBuffer;
         private bool _canApplyBufferedDirection;
 
         private void Awake()
@@ -53,8 +55,8 @@ namespace FiveGuysProject.Player.Movement
             _playerCollider = GetComponent<SphereCollider>();
 
             _rigidbody.useGravity = false;
-            _rigidbody.constraints |= RigidbodyConstraints.FreezePositionZ
-                | RigidbodyConstraints.FreezeRotation;
+            _rigidbody.constraints |=
+                RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
             _rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         }
 
@@ -77,21 +79,41 @@ namespace FiveGuysProject.Player.Movement
 
         private void FixedUpdate()
         {
-            if (_canApplyBufferedDirection && _bufferedDirection != Vector2.zero)
+            if (_bufferedDirection != Vector2.zero)
             {
-                Vector3 bufferedDirection = new Vector3(
-                    _bufferedDirection.x,
-                    _bufferedDirection.y,
-                    0f
-                );
-
-                if (!TryGetWallHit(bufferedDirection, speed * Time.fixedDeltaTime, out _))
+                if (Time.time >= _timeOfLastBuffer + bufferedInputDuration)
                 {
-                    direction = _bufferedDirection;
                     _bufferedDirection = Vector2.zero;
                     _canApplyBufferedDirection = false;
-                    canMove = false;
-                    isMoving = true;
+                }
+                else
+                {
+                    if (_canApplyBufferedDirection)
+                    {
+                        Vector3 bufferedDirection = new Vector3(
+                            _bufferedDirection.x,
+                            _bufferedDirection.y,
+                            0f
+                        );
+
+                        if (!TryGetWallHit(bufferedDirection, speed * Time.fixedDeltaTime, out _))
+                        {
+                            direction = _bufferedDirection;
+                            _bufferedDirection = Vector2.zero;
+                            _canApplyBufferedDirection = false;
+                            canMove = false;
+                            isMoving = true;
+                        }
+                    }
+
+                    if (_bufferedDirection != Vector2.zero)
+                    {
+                        if (Time.time >= _timeOfLastBuffer + bufferedInputDuration)
+                        {
+                            _bufferedDirection = Vector2.zero;
+                            _canApplyBufferedDirection = false;
+                        }
+                    }
                 }
             }
 
@@ -133,15 +155,21 @@ namespace FiveGuysProject.Player.Movement
                 return;
             }
 
-            Vector2 cardinalDirection = Mathf.Abs(moveInput.x) >= Mathf.Abs(moveInput.y)
-                ? new Vector2(Mathf.Sign(moveInput.x), 0f)
-                : new Vector2(0f, Mathf.Sign(moveInput.y));
+            Vector2 cardinalDirection =
+                Mathf.Abs(moveInput.x) >= Mathf.Abs(moveInput.y)
+                    ? new Vector2(Mathf.Sign(moveInput.x), 0f)
+                    : new Vector2(0f, Mathf.Sign(moveInput.y));
 
             if (isMoving)
             {
-                _bufferedDirection = cardinalDirection == direction
-                    ? Vector2.zero
-                    : cardinalDirection;
+                _bufferedDirection =
+                    cardinalDirection == direction ? Vector2.zero
+                    : bufferedInputDuration > 0f ? cardinalDirection
+                    : Vector2.zero;
+                if (_bufferedDirection != Vector2.zero)
+                {
+                    _timeOfLastBuffer = Time.time;
+                }
                 return;
             }
 
@@ -164,15 +192,13 @@ namespace FiveGuysProject.Player.Movement
 
                 StopMovement();
             }
-
-            if (collision.gameObject.CompareTag("Collectible"))
-            {
-                collected.Add(collision.gameObject);
-                collision.gameObject.SetActive(false);
-            }
         }
 
-        private bool TryGetWallHit(Vector3 moveDirection, float moveDistance, out RaycastHit nearestHit)
+        private bool TryGetWallHit(
+            Vector3 moveDirection,
+            float moveDistance,
+            out RaycastHit nearestHit
+        )
         {
             Bounds colliderBounds = _playerCollider.bounds;
             float radius = Mathf.Max(
@@ -230,7 +256,10 @@ namespace FiveGuysProject.Player.Movement
                 bool candidateIsAheadOfCollision =
                     Vector3.Dot(candidate - position, moveDirection) > 0f;
 
-                if (!candidateIsAheadOfCollision && IsGridPositionClear(candidate, colliderOffset, radius))
+                if (
+                    !candidateIsAheadOfCollision
+                    && IsGridPositionClear(candidate, colliderOffset, radius)
+                )
                 {
                     return candidate;
                 }
@@ -291,12 +320,6 @@ namespace FiveGuysProject.Player.Movement
             _canApplyBufferedDirection = false;
             isMoving = false;
             canMove = true;
-
-            for (int i = 0; i < collected.Count; i++)
-            {
-                collected[i].SetActive(true);
-            }
-            collected.Clear();
 
             Physics.SyncTransforms();
         }

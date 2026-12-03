@@ -181,3 +181,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FiveGuysProject.MapComponents.RGBSwitchManager
   _startingColor: 0
+  _sceneStartingColors:
+  - buildIndex: 2
+    color: 0
+  - buildIndex: 3
+    color: 0
+  - buildIndex: 4
+    color: 0
+  - buildIndex: 5
+    color: 0
+  - buildIndex: 6
+    color: 1
+  - buildIndex: 7
+    color: 0

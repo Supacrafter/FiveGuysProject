@@ -76,7 +76,7 @@ namespace FiveGuysProject.UI.Manager
 
         private void HandleSceneLoaded()
         {
-            Debug.LogWarning("Scene Load Handler not implemented in UI Manager");
+            OpenScreenForScene(SceneManager.GetActiveScene().buildIndex);
         }
 
         public void RegisterSceneUI(List<SceneUIBroker.CanvasMapping> newCanvases)
@@ -108,16 +108,19 @@ namespace FiveGuysProject.UI.Manager
                 }
             }
 
-            var currentScene = SceneManager.GetActiveScene(); // normally i wouldnt use var, but no matter what i did it kept throwing a CS0118 error. not sure why
-            if (currentScene.buildIndex == 0)
+            OpenScreenForScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private void OpenScreenForScene(int buildIndex)
+        {
+            UIScreenType screen = buildIndex switch
             {
-                Debug.Log("Build Index 0 detected: Opening main menu canvas");
-                OpenScreen(UIScreenType.MainMenu);
-            }
-            else if (currentScene.buildIndex == 1)
-            {
-                OpenScreen(UIScreenType.LoadingScreen);
-            }
+                0 => UIScreenType.MainMenu,
+                1 => UIScreenType.LoadingScreen,
+                _ => UIScreenType.GameplayHUD,
+            };
+
+            OpenScreen(screen);
         }
 
         public void OpenScreen(UIScreenType type)

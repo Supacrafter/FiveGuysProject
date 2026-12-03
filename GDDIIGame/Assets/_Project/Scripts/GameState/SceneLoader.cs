@@ -14,6 +14,7 @@ namespace FiveGuysProject.Scene.Loader
     {
         private bool _isLoading;
 
+        public event Action<int> OnSceneLoadStarted;
         public event Action OnSceneLoadComplete;
 
         private void Awake()
@@ -26,6 +27,9 @@ namespace FiveGuysProject.Scene.Loader
             if (_isLoading) // dont start loading a level if one is in progress
                 return;
 
+            _isLoading = true;
+            OnSceneLoadStarted?.Invoke(buildIndex);
+
             // move to a loading scene first
             SceneManager.LoadScene(1);
 
@@ -34,8 +38,6 @@ namespace FiveGuysProject.Scene.Loader
 
         private IEnumerator AsyncLoadProcess(int buildIndex)
         {
-            _isLoading = true;
-
             AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(buildIndex);
 
             while (!asyncLoad.isDone)

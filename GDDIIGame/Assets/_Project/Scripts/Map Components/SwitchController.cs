@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.GameState.Manager;
 using UnityEngine;
 
 namespace FiveGuysProject.MapComponents.Switch
@@ -19,6 +20,27 @@ namespace FiveGuysProject.MapComponents.Switch
 
         public event Action<bool> OnSwitchHit;
 
+        private void Awake()
+        {
+            _switchPowered = false;
+        }
+
+        private void OnEnable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnLevelReset += ResetSwitch;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnLevelReset -= ResetSwitch;
+            }
+        }
+
         private void OnCollisionEnter(Collision collision)
         {
             if (collision.gameObject.CompareTag("Player"))
@@ -26,6 +48,17 @@ namespace FiveGuysProject.MapComponents.Switch
                 _switchPowered = !_switchPowered;
                 OnSwitchHit?.Invoke(_switchPowered);
             }
+        }
+
+        private void ResetSwitch()
+        {
+            if (!_switchPowered)
+            {
+                return;
+            }
+
+            _switchPowered = false;
+            OnSwitchHit?.Invoke(false);
         }
     }
 }

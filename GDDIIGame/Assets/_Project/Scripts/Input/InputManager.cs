@@ -8,6 +8,7 @@ using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.Utilities.ReadOnly;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace FiveGuysProject.PlayerInput.Manager
 {
@@ -19,6 +20,7 @@ namespace FiveGuysProject.PlayerInput.Manager
         Player,
         Loading,
         UI,
+        PauseMenu,
     }
 
     [DefaultExecutionOrder(-200)]
@@ -88,14 +90,16 @@ namespace FiveGuysProject.PlayerInput.Manager
             // pause menu action map subscription
             _inputActions.PauseMenu.Unpause.performed += ProcessUnpauseInput;
 
-            SwitchToActionMap(ActionMapState.Player);
+            HandleSceneEnter();
         }
 
         private void Start()
         {
             GameManager.Instance.OnGameUnpause += HandleGameUnpaused;
+            GameManager.Instance.OnGamePause += HandleGamePaused;
             GameManager.Instance.OnSceneEnter += HandleSceneEnter;
             GameManager.Instance.OnSceneExit += HandleSceneExit;
+            HandleSceneEnter();
         }
 
         private void OnDisable()
@@ -118,6 +122,7 @@ namespace FiveGuysProject.PlayerInput.Manager
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnGameUnpause -= HandleGameUnpaused;
+                GameManager.Instance.OnGamePause -= HandleGamePaused;
                 GameManager.Instance.OnSceneEnter -= HandleSceneEnter;
                 GameManager.Instance.OnSceneExit -= HandleSceneExit;
             }
@@ -146,11 +151,16 @@ namespace FiveGuysProject.PlayerInput.Manager
                     _inputActions.UI.Enable();
                     CurrentActionMapState = ActionMapState.UI;
                     break;
+                case ActionMapState.PauseMenu:
+                    _inputActions.PauseMenu.Enable();
+                    CurrentActionMapState = ActionMapState.PauseMenu;
+                    break;
                 default:
                     Debug.LogWarning(
                         $"InputManager: Action Map '{map}' not recognized. Defaulting to Player."
                     );
                     _inputActions.Player.Enable();
+                    CurrentActionMapState = ActionMapState.Player;
                     break;
             }
 
@@ -234,12 +244,22 @@ namespace FiveGuysProject.PlayerInput.Manager
             SwitchToActionMap(ActionMapState.Player);
         }
 
-        private void HandleSceneEnter()
+        private void HandleGamePaused()
         {
-            SwitchToActionMap(ActionMapState.Player);
+            SwitchToActionMap(ActionMapState.PauseMenu);
         }
 
-        private void HandleSceneExit()
+        private void HandleSceneEnter()
+        {
+            int sceneBuildIndex = SceneManager.GetActiveScene().buildIndex;
+            ActionMapState map = sceneBuildIndex == 0
+                ? ActionMapState.UI
+                : sceneBuildIndex == 1 ? ActionMapState.Loading : ActionMapState.Player;
+
+            SwitchToActionMap(map);
+        }
+
+        private void HandleSceneExit(int _)
         {
             SwitchToActionMap(ActionMapState.Loading);
         }

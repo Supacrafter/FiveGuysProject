@@ -35,7 +35,7 @@ namespace FiveGuysProject.GameState.Manager
         public event Action OnGameUnpause;
         public event Action OnLevelReset; // when player resets the level
         public event Action OnSceneEnter; // when a scene has just finished being loaded
-        public event Action OnSceneExit; // when a new scene is about to begin being loaded
+        public event Action<int> OnSceneExit; // when a new scene is about to begin being loaded
 
         private void Awake()
         {
@@ -65,6 +65,7 @@ namespace FiveGuysProject.GameState.Manager
             }
 
             _sceneLoader.OnSceneLoadComplete += HandleSceneLoadCompleted;
+            _sceneLoader.OnSceneLoadStarted += HandleSceneLoadStarted;
         }
 
         private void OnDestroy()
@@ -81,6 +82,11 @@ namespace FiveGuysProject.GameState.Manager
                 UIManager.Instance.OnLevelRequested -= HandleLevelLoadRequested;
             }
 
+            if (_sceneLoader != null)
+            {
+                _sceneLoader.OnSceneLoadComplete -= HandleSceneLoadCompleted;
+                _sceneLoader.OnSceneLoadStarted -= HandleSceneLoadStarted;
+            }
         }
 
         /// <summary>
@@ -98,7 +104,11 @@ namespace FiveGuysProject.GameState.Manager
         /// </summary>
         public void PauseGame()
         {
-            // temporary pause. replace with actual pause functionality
+            if (_gamePaused)
+            {
+                return;
+            }
+
             Time.timeScale = 0;
 
             _gamePaused = true;
@@ -111,7 +121,11 @@ namespace FiveGuysProject.GameState.Manager
         /// </summary>
         public void UnpauseGame()
         {
-            // temporary unpause. replace with actual unpause functionality
+            if (!_gamePaused)
+            {
+                return;
+            }
+
             Time.timeScale = 1;
 
             _gamePaused = false;
@@ -126,6 +140,11 @@ namespace FiveGuysProject.GameState.Manager
             Time.timeScale = 1;
             _gamePaused = false;
             OnSceneEnter?.Invoke();
+        }
+
+        private void HandleSceneLoadStarted(int buildIndex)
+        {
+            OnSceneExit?.Invoke(buildIndex);
         }
 
         private void HandleLevelLoadRequested(int buildIndex)

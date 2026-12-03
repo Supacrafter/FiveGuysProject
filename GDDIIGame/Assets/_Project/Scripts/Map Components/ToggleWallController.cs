@@ -3,8 +3,6 @@
  * Purpose: Controller for any of the toggle-walls in game
  */
 
-using System.Collections.Generic;
-using FiveGuysProject.MapComponents.Switch;
 using UnityEngine;
 
 namespace FiveGuysProject.MapComponents.ToggleWall
@@ -13,60 +11,23 @@ namespace FiveGuysProject.MapComponents.ToggleWall
     public class ToggleWallController : MonoBehaviour
     {
         [SerializeField]
-        private List<SwitchController> _switches;
-
-        [SerializeField]
         private Collider _wallCollider;
 
-        [SerializeField]
-        private bool _enableDebugMessages;
-
-        private int _switchesOn; // represents total number of switches on that this wall listens to
-
-        private void Start()
+        private void Awake()
         {
-            // grab a wall collider if none is assigned in inspector
             if (_wallCollider == null)
             {
                 _wallCollider = GetComponent<Collider>();
             }
 
-            for (int i = 0; i < _switches.Count; i++)
-            {
-                _switchesOn += _switches[i].SwitchPowered ? 1 : 0; // starting number of ON switches
-                _switches[i].OnSwitchHit += HandleSwitchToggle;
-            }
-
-            CheckToggleState(); // check if it should be turned on/off initially on start
+            _wallCollider.enabled = true;
         }
 
-        private void HandleSwitchToggle(bool toggleState)
+        private void OnEnable()
         {
-            _switchesOn += toggleState ? 1 : -1;
-            CheckToggleState();
-        }
-
-        private void Update()
-        {
-            for (int i = 0; i < _switches.Count; i++)
+            if (_wallCollider != null)
             {
-                if (_switches[i].SwitchPowered)
-                {
-                    gameObject.SetActive(false);
-                }
-            }
-        }
-
-        private void CheckToggleState()
-        {
-            // dont need to check for toggle state every frame, only when it should change. so, dont put this method in Update()
-            _wallCollider.enabled = _switchesOn != _switches.Count;
-
-            if (_enableDebugMessages)
-            {
-                Debug.Log(
-                    $"State Check for toggle-wall \"{gameObject.name}\":\n Collider enabled: {_wallCollider.enabled}\n Switches On: {_switchesOn}\n Switch total: {_switches.Count}"
-                );
+                _wallCollider.enabled = true;
             }
         }
     }

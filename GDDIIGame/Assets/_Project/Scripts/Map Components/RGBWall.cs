@@ -23,6 +23,7 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
         private Renderer[] _renderers;
         private bool _colorIsActive = true;
+        private Vector3 _startingPosition;
 
         public RGBColor Color => _color;
 
@@ -33,7 +34,9 @@ namespace FiveGuysProject.MapComponents.ToggleWall
                 _wallCollider = GetComponent<Collider>();
             }
 
+            _wallCollider.enabled = true;
             _renderers = GetComponentsInChildren<Renderer>(true);
+            _startingPosition = transform.position;
         }
 
         private void OnEnable()
@@ -54,39 +57,19 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
         public void Refresh(IReadOnlyList<Switch.RGBSwitch> switches)
         {
+            _wallCollider.enabled = true;
+
             if (!_colorIsActive)
             {
-                _wallCollider.enabled = false;
                 return;
             }
-
-            int poweredSwitchCount = 0;
-
-            for (int i = 0; i < switches.Count; i++)
-            {
-                if (switches[i].SwitchPowered)
-                {
-                    poweredSwitchCount++;
-                }
-            }
-
-            // Preserve the previous behavior:
-            // the wall becomes passable when every switch of its color is on.
-            bool wallIsDisabled = switches.Count > 0 && poweredSwitchCount == switches.Count;
-
-            _wallCollider.enabled = !wallIsDisabled;
-
-            Vector3 position = transform.position;
-            position.z = poweredSwitchCount > 0 ? 0f : 1f;
-            transform.position = position;
 
             if (_enableDebugMessages)
             {
                 Debug.Log(
                     $"Wall '{name}' refreshed. "
                         + $"Color: {_color}, "
-                        + $"Collider enabled: {_wallCollider.enabled}, "
-                        + $"Powered switches: {poweredSwitchCount}/{switches.Count}"
+                        + $"Collider enabled: {_wallCollider.enabled}"
                 );
             }
         }
@@ -94,6 +77,11 @@ namespace FiveGuysProject.MapComponents.ToggleWall
         public void SetColorActive(bool active)
         {
             _colorIsActive = active;
+            _wallCollider.enabled = true;
+
+            Vector3 position = transform.position;
+            position.z = active ? 0f : _startingPosition.z;
+            transform.position = position;
 
             for (int i = 0; i < _renderers.Length; i++)
             {
@@ -102,7 +90,6 @@ namespace FiveGuysProject.MapComponents.ToggleWall
 
             if (!active)
             {
-                _wallCollider.enabled = false;
                 return;
             }
 
