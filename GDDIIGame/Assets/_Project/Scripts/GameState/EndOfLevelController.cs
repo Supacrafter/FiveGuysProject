@@ -1,4 +1,5 @@
 using System;
+using FiveGuysProject.Audio;
 using FiveGuysProject.UI.Manager;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace FiveGuysProject.MapComponents.EndOfLevel
             if (other.CompareTag("Player"))
             {
                 Debug.Log("player entered end of level area");
+                AudioEvents.RequestSound(AudioCue.EndLevelSting);
                 UIManager.Instance.OpenScreen(UIScreenType.LevelCompleteMenu);
                 OnEndOfLevel?.Invoke();
             }

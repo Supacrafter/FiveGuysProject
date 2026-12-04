@@ -4,6 +4,7 @@
  */
 
 using System;
+using FiveGuysProject.Audio;
 using FiveGuysProject.PlayerInput.Manager;
 using FiveGuysProject.Scene.Loader;
 using FiveGuysProject.UI.Manager;
@@ -30,7 +31,6 @@ namespace FiveGuysProject.GameState.Manager
         }
 
         private SceneLoader _sceneLoader;
-
         public event Action OnGamePause;
         public event Action OnGameUnpause;
         public event Action OnLevelReset; // when player resets the level
@@ -96,6 +96,7 @@ namespace FiveGuysProject.GameState.Manager
         {
             // replace with reset functionality
 
+            AudioEvents.RequestSound(AudioCue.LevelReset);
             OnLevelReset?.Invoke();
         }
 
@@ -112,6 +113,7 @@ namespace FiveGuysProject.GameState.Manager
             Time.timeScale = 0;
 
             _gamePaused = true;
+            AudioEvents.RequestSound(AudioCue.GamePaused);
             OnGamePause?.Invoke();
             Debug.Log("Game Paused!");
         }
@@ -129,6 +131,7 @@ namespace FiveGuysProject.GameState.Manager
             Time.timeScale = 1;
 
             _gamePaused = false;
+            AudioEvents.RequestSound(AudioCue.GameResumed);
             OnGameUnpause?.Invoke();
             Debug.Log("Game Unpaused!");
         }
@@ -144,6 +147,7 @@ namespace FiveGuysProject.GameState.Manager
 
         private void HandleSceneLoadStarted(int buildIndex)
         {
+            AudioEvents.RequestSound(AudioCue.SceneTransition);
             OnSceneExit?.Invoke(buildIndex);
         }
 

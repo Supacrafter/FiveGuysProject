@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FiveGuysProject.Audio;
 using FiveGuysProject.GameState.Manager;
 using FiveGuysProject.MapComponents.Switch;
 using FiveGuysProject.MapComponents.ToggleWall;
@@ -183,6 +184,8 @@ namespace FiveGuysProject.MapComponents
                 RefreshWalls(activatedSwitch.Color);
                 return;
             }
+
+            AudioEvents.RequestSound(AudioCue.SwitchActivated);
 
             List<RGBSwitch> switches = _switchesByColor[activatedSwitch.Color];
 

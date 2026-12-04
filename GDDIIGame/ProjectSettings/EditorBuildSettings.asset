@@ -12,8 +12,8 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/LoadingScene.unity
     guid: 435d4678e118f01458ea1578a85d5ab1
   - enabled: 1
-    path: Assets/_Project/Scenes/Sprint 5 & 6/S5 Level 1.unity
-    guid: d3b38ff06aa6bd84ca57223443df5830
+    path: Assets/_Project/Scenes/Sprint 5 & 6/S6 Level 1.1.unity
+    guid: f12fabe66ab4a7b44bfc556b39410059
   - enabled: 1
     path: Assets/_Project/Scenes/Sprint 5 & 6/S5 Level 2.unity
     guid: d7d6580be29ce614880906f01c1f1192
@@ -29,6 +29,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Sprint 5 & 6/S5 Level 6.unity
     guid: ef23e0a71a7986c4a96b9a37112203c8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sprint 5 & 6/S6 Level 7.unity
+    guid: 6f30d39675f102c4da54e7c305229fb5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sprint 5 & 6/S6 Level 8.unity
+    guid: 2b6d3731f60da3740b776fdaec97a68b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Sprint 5 & 6/S6 Level 9.unity
+    guid: 3fe90f2ad10689240a7575197f2b06d4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
