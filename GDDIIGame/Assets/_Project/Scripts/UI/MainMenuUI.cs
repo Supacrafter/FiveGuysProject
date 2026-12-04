@@ -19,6 +19,9 @@ namespace FiveGuysProject.UI.Views
         [SerializeField]
         private List<LevelButtonContext> levelButtons;
 
+        [SerializeField]
+        private Button quitButton;
+
         private void Start()
         {
             for (int i = 0; i < levelButtons.Count; i++)
@@ -32,6 +35,8 @@ namespace FiveGuysProject.UI.Views
                     );
                 }
             }
+
+            quitButton.onClick.AddListener(OnQuitButtonClicked);
         }
 
         private void OnLevelButtonClicked(int levelIndex)
@@ -40,6 +45,11 @@ namespace FiveGuysProject.UI.Views
             {
                 UIManager.Instance.SelectAndLoadLevel(levelIndex);
             }
+        }
+
+        private void OnQuitButtonClicked()
+        {
+            Application.Quit();
         }
 
         private void OnDestroy()

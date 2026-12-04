@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp:FiveGuysProject.Audio:SoundSettings
   cueVolumes:
   - cue: 6
-    volume: 0.31
+    volume: 0.16
   - cue: 5
     volume: 0.16
   - cue: 0
