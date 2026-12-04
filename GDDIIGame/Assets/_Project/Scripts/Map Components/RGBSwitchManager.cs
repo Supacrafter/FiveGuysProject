@@ -49,7 +49,7 @@ namespace FiveGuysProject.MapComponents
 
             Instance = this;
             _currentStartingColor = _startingColor;
-            _activeColor = _currentStartingColor;
+            _activeColor = null;
 
             foreach (RGBColor color in Enum.GetValues(typeof(RGBColor)))
             {
@@ -98,7 +98,7 @@ namespace FiveGuysProject.MapComponents
                 }
             }
 
-            _activeColor = _currentStartingColor;
+            _activeColor = null;
             ApplyVisibility();
 
             foreach (RGBColor color in Enum.GetValues(typeof(RGBColor)))
